@@ -1,0 +1,5 @@
+{
+  "status": "blocked",
+  "error_type": "ProviderError",
+  "diagnostic": "endpoint_host=api.pinecone.io HTTP_status=unavailable error_type=PermissionError message=Network access denied by execution environment or firewall"
+}

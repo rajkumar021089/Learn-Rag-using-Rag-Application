@@ -1,0 +1,917 @@
+--- PAGE 1 ---
+THE GEN ACADEMY
+
+Al HANDBOOK SERIES
+
+VECTORLESS Vs
+VECTOR RETRIEVAL
+
+Where SQL, Vector & Graph Databases Fit
+
+Not every retrieval problem requires dense embeddings. Some questions
+depend on exact words, some on semantic meaning, some on structured
+fields, and others on relationships.
+
+PAGE 01
+
+The goal is not to choose one database for everything.
+It is to retrieve the right evidence using the right signal.
+
+_— ——. — ——. ——_—__——.
+i
+|
+
+>
+ae
+
+QUESTION IDENTIFY CHOOSE
+INFORMATION NEED RETRIEVAL
+
+eo oy
+
+WORDS — LEXICAL MEANING — VECTOR FIELDS — SQL CONNECTIONS — GRAPH
+
+Find exact terms Find content similar Find facts in Find relationships
+and phrases. in meaning. structured records.
+
+DATABASE = RETRIEVAL STRATEGY
+
+A single data platform may support multiple retrieval methods
+such as lexical search, vector search, SQL queries, or graph traversal.
+
+READING TIME DIFFICULTY
+15 MINUTES ll INTERMEDIATE
+
+The best retrieval architecture starts with the question, oa
+not the database.
+— THE GEN ACADEMY
+
+--- PAGE 2 ---
+py. THE GEN ACADEMY
+““¥ Al HANDBOOK SERIES
+
+4
+
+PAGE 02
+
+TABLE OF CONTENTS
+
+A roadmap to choosing the right retrieval architecture
+
+for your data and questions.
+
+a
+
+ABOUT THIS HANDBOOK
+
+This handbook explains vectorless and vector
+retrieval, and where SQL, vector, and graph
+systems fit.
+
+It is written for builders who want to choose
+retrieval strategies based on the evidence a
+query actually requires, rather than defaulting
+to one database or retrieval method for
+every problem.
+
+CONTENTS
+
+Executive Summary
+
+The retrieval landscape and 03
+the core mental model.
+
+READING TIME
+15 MINUTES
+
+Vectorless vs Vector Retrieval
+
+Exact signals versus 04
+semantic similarity.
+
+DIFFICULTY
+INTERMEDIATE
+
+Some familiarity with RAG, databases,
+embeddings, and search is recommended.
+
+SQL vs Vector vs Graph
+
+Three data models and 05
+their retrieval strengths.
+
+AUDIENCE
+
+Al engineers, developers, technical leads,
+and builders designing retrieval systems
+for Al applications.
+
+Hybrid & Multi-Source Retrieval
+
+How multiple retrieval 06
+signals can work together.
+
+PREREQUISITES
+¢ Basic understanding of RAG
+e Familiarity with databases
+
+e Basic understanding of embeddings
+and search
+
+Choosing the Right Strategy
+
+A practical decision framework O07
+for retrieval architecture.
+
+Final Takeaways
+
+Core principles and 08
+a builder checklist.
+
+--- PAGE 3 ---
+‘N
+
+Rx. THE GEN ACADEMY
+\~ Al HANDBOOK SERIES
+
+PAGE 03
+
+EXECUTIVE SUMMARY
+
+Retrieval is not one technology. A system can find evidence using exact text,
+semantic similarity, structured queries, relationships, or a combination of these signals.
+The right approach depends on what makes information relevant to the question being asked.
+
+THE RETRIEVAL MENTAL MODEL
+
+QUESTION
+
+—>
+
+WHAT DOES
+RELEVANCE MEAN?
+
+_<
+
+CHOOSE
+THE SIGNAL
+
+RETRIEVE
+EVIDENCE
+
+Aa
+
+WORDS
+LEXICAL / FULL-TEXT
+
+Find exact terms, phrases,
+identifiers, and domain-
+specific language.
+
+Examples:
+BM25 - Keyword Search -
+Full-Text Search
+
+WHAT DOES
+
+“VECTORLESS” MEAN?
+
+For this handbook, vectorless retrieval
+means finding useful evidence without
+
+relying on dense-vector similarity as
+
+the primary retrieval signal.
+
+—————
+a
+
+©) Full-text / BM25 |) Keyword Search () Metadata Filters
+
+@) SQL Queries
+
+THE BIG IDEA
+
+ee)
+
+MEANING
+VECTOR / SEMANTIC
+Find content that is
+
+conceptually similar even
+when the wording differs.
+
+Examples:
+Embeddings - Vector
+Similarity Search
+
+@)
+
+Avoid this shortcut:
+
+FIELDS
+SQL / STRUCTURED
+
+Find records that satisfy
+explicit conditions.
+
+Examples:
+Filters - Joins - Counts -
+Aggregations
+
+DO NOT CHOOSE
+BY DATASET SIZE
+
+*\
+SMALL DATASET ~ VECTORLESS
+LARGE DATASET ~ VECTOR DB
+
+) Direct Lookup =) Graph Traversal
+
+Instead ask:
+
+Dataset size alone does not determine
+which retrieval approach is best.
+
+\- “WHAT SIGNAL BEST
+* REPRESENTS RELEVANCE
+FOR THIS QUERY?”
+
+&)(X) @) @ &
+
+6
+
+CONNECTIONS
+GRAPH
+
+Find relationships, dependencies,
+and paths between entities.
+
+Examples:
+Traversal - Pattern Matching -
+Multi-Hop Queries
+
+WHY THIS MATTERS
+
+EXACTNESS: Some queries
+depend on precise words
+or identifiers.
+
+SEMANTICS: Some require
+understanding similar meaning
+across different wording.
+
+STRUCTURE: Some answers
+already exist in explicit fields
+and relationships.
+
+CONNECTIONS: Some questions
+
+depend on paths between entities.
+
+COMBINATION: Some questions
+require more than one retrieval signal.
+
+Lexical finds words. Vector finds meaning, SQL finds structured facts.
+Graph finds connections. Choose retrieval based on the evidence the question requires.
+
+--- PAGE 4 ---
+he. THE GEN ACADEMY
+
+af Al HANDBOOK SERIES
+
+PAGE 04
+
+VECTORLESS vs VECTOR RETRIEVAL
+
+These approaches solve different relevance problems. Vectorless retrieval uses explicit signals such as text, filters,
+fields, or relationships. Vector retrieval uses embeddings to find content that is semantically similar to the query.
+
+Ps
+
+VECTORLESS RETRIEVAL
+
+Q. +
+
+TEXT / FILTER /
+STRUCTURED SEARCH
+
+MATCHING
+EVIDENCE
+
+Find evidence using explicit signals.
+
+E &)
+
+Full-Text Metadata SQL
+Search
+
+BM25 Graph
+
+Traversal
+
+VECTOR RETRIEVAL
+
++O
+
+EMBEDDING
+
+—,
+
+=—
+
+VECTOR SEARCH
+
+is)
+'-Q
+
+SEMANTICALLY
+SIMILAR EVIDENCE
+
+Find evidence based on meaning.
+
+_ Common approaches
+gs Q Y
+
+Vector Index Similarity Metadata
+Search Filtering
+
+Embeddings
+
+Search Filters
+i"
+
+VECTORLESS |S STRONG WHEN
+
+EXACT TERMS MATTER
+Error codes, product IDs, names, technical terminology.
+
+DATA IS STRUCTURED
+The answer exists in explicit fields or records.
+
+FILTERS MATTER
+Date, status, region, category, permissions.
+
+RELATIONSHIPS MATTER
+The answer depends on known connections or paths.
+
+“
+
+VECTOR IS STRONG WHEN
+
+WORDING VARIES
+Users and documents describe the same idea differently.
+
+PARAPHRASES MATTER
+Exact token overlap may be low.
+
+MEANING MATTERS
+The goal is conceptual similarity.
+
+TEXT IS UNSTRUCTURED
+Documents, policies, articles, support content.
+
+N
+
+ro
+EXACT QUERY
+“ERR_CONNECTION_RESET in service-auth"
+
+— LEXICAL / FULL-TEXT
+The exact error code is the strongest
+
+SEMANTIC QUERY
+
+“Why does my agent forget previous conversations?" -
+—~ VECTOR / SEMANTIC
+
+May retrieve: Persistent memory - Conversation
+state - Long-term memory
+
+even when those exact words are absent
+
+from the query.
+
+\.
+
+VECTORLESS / LEXICAL CAN MISS VECTOR CAN MISS
+
+Synonyms @a) Exact identifiers
+
+Paraphrases 99 = Rare terms
+Conceptual matches oc Precise phrases
+
+Vocabulary mismatch
+
+A Highly constrained evidence
+
+IMPORTANT: This comparison is not absolute.
+“Vectorless” includes more than lexical search, and
+metadata filtering can also be combined with vector retrieval.
+
+M=Q+OU+QrlI-B
+
+COMBINE / FUSE
+
+HYBRID
+RETRIEVAL
+
+LEXICAL SIGNAL VECTOR SIGNAL
+
+Useful when you need both:
+Exactness + Semantic Recall
+Example: “Find support issues
+about overheating for SKU-X92.
+* SKU-X92 > exact signal
+
+* overheating-related
+complaints + semantic signal
+
+RERANK EVIDENCE
+
+KEY TAKEAWAY
+
+Do not ask whether vectorless or vector retrieval is universally better.
+Ask what signal best represents relevance for the query.
+
+--- PAGE 5 ---
+ex. THE GEN ACADEMY
+
+“S Al HANDBOOK SERIES
+
+PAGE 05
+
+SQL vs VECTOR vs GRAPH
+
+These are different data models with different retrieval strengths, not mutually exclusive technologies.
+
+The right choice depends on whether the question is primarily about structured facts,
+
+or relationships.
+
+semantic similarity,
+
+What is similar
+in meaning?
+
+What matches these
+conditions?
+
+Tables + rows Vector representations
+
+Filters, joins, aggregations Similarity search
+
+Structured facts Semantic retrieval
+
+SQL / RELATIONAL
+“WHAT RECORDS SATISFY
+THESE CONDITIONS?”
+
+VECTOR
+“WHAT CONTENT IS
+CLOSEST IN MEANING?”
+
+Best when the answer exists in
+explicit structured fields.
+
+“Great for
+f= Owl 2 @ >
+
+Statuses Counts Transactions Inventory Aggregations
+
+“Which orders from India
+shipped after August 1?"
+
+— Filter structured records by
+region + date + status
+
+Best when relevance depends on
+semantic similarity rather than
+exact wording.
+
+“Great for,
+A oOo oo Oa
+
+Policies Support Research WNL Search
+
+Articles
+
+“How can agents remember
+information across sessions?”
+— Retrieve content about
+persistant memory, long-term
+memory, or state management
+
+Dates Docs
+
+WATCH OUT
+
+Semantic similarity does not guarantee
+that a result is the correct evidence.
+Vector results may still require:
+Filtering * Reranking « Validation
+
+STRENGTH
+
+Precise, deterministic queries
+over structured data.
+
+These categories are not mutually exclusive.
+
+o%,°
++ 333 Ao Q.
+SQL + VECTOR GRAPH + VECTOR
+
+A relational database can A graph system can combine
+store structured records and semantic retrieval with
+support vector similarity relationship traversal.
+
+search.
+
+SQL VECTOR
+“How many products did “Which complaints describe
+Supplier X deliver last problems similar to
+
+of,”
++ $99
+
++ $99
+
+A search system can
+
+semantic signals.
+
+o%o
+oqo
+89°
+
+quarter?” overheating?”
+Different questions — Different retrieval needs.
+1
+al KEY TAKEAWAY
+- ie Think in capabilities, not database labels.
+* *
+
+FIELDS — SQL + MEANING — VECTOR + CONNECTIONS — GRAPH
+And when the question requires more than one: CO/V/BINE OR ROUTE.
+
+LEXICAL + VECTOR
+
+combine exact-text and
+
+What is connected
+to what?
+
+Nodes + relationships
+
+Pattern matching,
+traversal
+
+Connected data
+
+GRAPH
+“WHAT IS CONNECTED
+TO WHAT?”
+
+Best when relationships and
+paths are central to the answer.
+
+Great for
+? & wb ®
+
+Dependencies Ownership Supply
+
+Chains
+Example
+
+“Which customers are affected
+if Supplier X fails?”
+
+Possible path:
+
+SUPPLIER X + PRODUCTS —
+ORDERS — CUSTOMERS
+
+Fraud
+Notworks
+
+@
+
+Graphs
+
+STRENGTH
+
+Relationships are represented
+explicitly, making connected and
+multi-hop questions a natural fit.
+
+BS-@+A-Q
+MULTI-SOURCE
+
+An application can retrieve
+from several systems when
+the question requires it.
+
+GRAPH
+
+“Which customers depend on
+products supplied by
+Supplier X?"
+
+o*
+
+--- PAGE 6 ---
+ee THE GEN ACADEMY PAGE 06
+Al HANDBOOK SERIES
+
+HYBRID & MULTI-SOURCE RETRIEVAL
+
+You do not always have to choose one retrieval method.
+some questions need exact matching and semantic similarity.
+Others require evidence from structured data, documents, and relationships together.
+
+ar a
+
+HYBRID SEARCH MULTI-SOURCE RETRIEVAL
+
+Combine multiple search signals over a corpus. Retrieve evidence from different data systems.
+
+O-Q+k+7-O-h|@-b -E #xX-S-H
+
+QUERY LEXICAL SEARCH VECTOR SEARCH RE-RANK EVIDENCE QUESTION ROUTER / SQL VECTOR GRAPH COMBINE ANSWER
+(BM25/ KEYWORD) (SEMANTIC) ORCHESTRATOR EVIDENCE
+
+- -
+©. LEXICAL o%G VECTOR ONE QUESTION, MULTIPLE SOURCES —
+
+CONTRIBUTES 29s CONTRIBUTES TOGETHER —
+
+“Which products supplied by Vendor X had complaints
+
+: similar to overheating issues last quarter?”
+Exactness Semantic Recall EE) “= i
+a ea
+
+Rare terms - Phrases Paraphrases + Conceptual Semantic Similarity 3Se
+
+matches GRAPH VECTOR &
+
+M, Structured facts Relationships Semantic meaning
+
+( Filter prod Find Find oe
+Example: “Find overheating complaints for SKU-X92." er he = 4 oT relevant
+complaints, and Vendor X — conceptually similar evidence before
+
+Q SKU-X92 — Lexical / exact signal date range. Supplied Products | to overheating. generation.
+——
+
+— ——
+
+g0e Overheating-related complaints —* Semantic signal t t
+
+M “
+
+wo
+HYBRID SEARCH QUERY — EVERY RETRIEVER >
+
+@) Q a See EVERYTHING > LLM
+
+oo9°
+
+Yn
+
+ROUTE FUSE Usually combines retrieval More retrieval is not
+
+Choose the retrieval path Combine results when signals such as: automatically better.
+that best matches the query. multiple signals contribute Lexical + Vector
+to relevance.
+
+MULTI-SOURCE RETRIEVAL nd) © ‘S) /\
+Example: Example: ae
+Now Lat Cost Fail
+“What is order 4821's status?" Product identifier + = . coe + = =— Modes
+= ntically similar complaint
+SQL . & van : 4 Retrieves across different Instead:
+— Lexical + Vector systems such as: :
+ee ee eee SQL + Search + Graph Q@ ROUTE when one source is enough.
+
+every system. MBINE I
+ry Sys tidy) woltad valde Bile I's) COMBINE when several sources are
+necessary.
+
+different architecture problems.
+
+It can increase:
+
+“he
+
+KEY TAKEAWAY
+Use the minimum retrieval complexity needed to gather the right evidence.
+Route when one signal is enough. Combine when the question genuinely requires more than one.
+
+--- PAGE 7 ---
+THE GEN ACADEMY
+
+Al HANDBOOK SERIES
+
+CHOOSING THE RIGHT 0 oases ee
+RETRIEVAL STRATEGY = @ =v
+
+“What makes evidence relevant
+
+PAGE 0/
+
+for this query?”
+
+START WITH THE QUESTION
+SIMPLE DECISION MODEL
+
+Best for:
+DO EXACT WORDS OR Error Codes - SKUs - Names
+
+e OQ IDENTIFIERS MATTER? Legal Clauses - Technical Terms Aa i
+=~ LEXICAL
+
+Example:
+YES — LEXICAL / FULL-TEXT “Find logs containing
+
+ERR_CONNECTION_RESET.” Of MEANING
++ VECTOR
+
+Best for:
+DOES MEANING MATTER Natural-Language Q&A + Concept Search FIELDS
+
+DESPITE DIFFERENT WORDING? _Peraphrases - Similar Content > SQL
+Example:
+
+YES + VECTOR / SEMANTIC ANig deed agetitiapes CONNECTIONS
+
+previous conversations?" —~ GRAPH
+
+Best for: | 5a MULTIPLE NEEDS
+
+IS THE ANSWER IN Counts - Dates - Statuses - Filters + COMBINE OR ROUTE
+
+03 STRUCTURED FIELDS? Aggregations - Transactions J
+
+FIX THE FAILURE, NOT THE ARCHITECTURE
+YES > SQL / STRUCTURED QUERY “How many orders shipped
+
+to India last month?" Improve or add
+
+Q Poor exact matching + z 4
+lexical retrieval
+
+Best for:
+DOES THE ANSWER DEPEND Dependencies - Ownership - Supply Chains & Soarmaliantic recall Improve or add
+
+04 ON RELATIONSHIPS? Fraud Networks - Knowledge Graphs vector retrieval
+Example: FF Sirictivedifacteare Query the
+
+YES — GRAPH “Which customers depend structured source
+on Supplier X?"
+
+hallucinated :
+directly
+
+Use explicit
+om Relationship questions fail relationship queries
+DOES THE QUESTION NEED or consider a graph
+
+05 beh MULTIPLE SIGNALS? Combine only the retrieval capabilities Q &® Exociness + semantics Uea|livteia al
+
+P F + se rid retrieva
+
+YES > HYBRID / ROUTE / the question actually requires. are needed 7
+MULTI-SOURCE G93 Evidence lives in Route or orchestrate
+
+\ multiple systems across sources
+
+J
+
+BEFORE ADDING ANOTHER DATABASE . .
+~~ Adding another datastore can introduce: BUILDER RULE
+oF ) 9) ($) in Do not choose technology
+@) CAN MY EXISTING SYSTEM SUPPORT ‘ because it sounds more
+
+THE RETRIEVAL CAPABILITY | NEED? Operational Synchronization Latency © Cost | More Failure advanced. Choose it
+Complexity Modes ‘
+because evaluation shows
+
+a retrieval capability
+Use the simplest architecture that reliably retrieves the required evidence. is missing.
+
+KEY TAKEAWAY
+
+Start with the question. Identify the relevance signal.
+Then choose the simplest retrieval architecture that can reliably produce the evidence.
+
+--- PAGE 8 ---
+THE GEN ACADEMY
+
+Al HANDBOOK SERIES
+
+FINAL TAKEAWAYS
+
+Retrieval architecture is not about choosing the most advanced database.
+
+It is about matching the question, relevance signal, and data structure
+
+to the evidence your application actually needs.
+
+START WITH THE QUESTION
+Define what makes evidence
+relevant before choosing
+
+a retrieval technology.
+
+EXACT MATCH STILL MATTERS
+
+Use lexical or full-text retrieval
+when keywords, identifiers, phrases,
+or technical terms are important.
+
+VECTOR SEARCH FINDS MEANING
+Use semantic retrieval when
+synonyms, paraphrases, and
+conceptual similarity matter.
+
+KEEP STRUCTURED DATA STRUCTURED
+If the answer exists in explicit fields,
+use SQL or another structured query
+rather than embedding everything.
+
+USE GRAPHS FOR CONNECTIONS
+
+Graph retrieval is a strong fit
+when relationships, paths,
+dependencies, or multi-hop
+structure determine the answer.
+
+COMBINE ONLY WHEN NEEDED
+
+Use hybrid or multi-source retrieval
+when one signal or source cannot
+provide all the required evidence.
+
+MEASURE BEFORE ADDING COMPLEXITY
+
+Use retrieval evals to identify the
+failure first. Add new retrieval
+capabilities only when they solve
+a demonstrated problem.
+
+Find exact terms
+and phrases.
+
+similar content.
+
+WORDS MEANING FIELDS
+
+Find semantically Retrieve
+structured facts. and paths.
+
+CONNECTIONS MULTIPLE NEEDS
+
+Use more than one
+
+capability when
+required.
+
+Follow relationships
+
+Me
+What evidence does the user actually need?
+
+Does exact terminology matter?
+
+ls semantic similarity required?
+
+ls the answer already stored in structured fields?
+
+De relationships determine the answer?
+
+Can the existing system support the retrieval capability?
+Does the query require one source or several?
+
+Do results need filtering or reranking?
+
+Are retrieval quality, latency, and cost being evaluated?
+
+DO NOT ASK
+“Should | use a vector DB,
+
+SQL DB, or graph DB?"
+
+ASK
+“What evidence does this
+question require, and what is
+
+the most reliable way to
+
+retrieve it?”
+
+FINAL LINE
+
+Exact words. Semantic meaning. Structured facts. Connected relationships.
+Choose the signal that matches the problem.

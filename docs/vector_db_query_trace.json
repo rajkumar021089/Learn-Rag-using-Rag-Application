@@ -1,0 +1,92 @@
+{
+  "question": "Describe vector DB?",
+  "retrieval_query": "Explain vector database embeddings similarity index HNSW metadata filtering Pinecone RAG",
+  "query_rewrite": {
+    "original_question": "Describe vector DB?",
+    "rewritten_query": "Explain vector database",
+    "expanded_terms": [
+      "embeddings",
+      "similarity index",
+      "HNSW",
+      "metadata filtering",
+      "Pinecone",
+      "RAG"
+    ],
+    "intent": "definition",
+    "source_type_hint": "handout",
+    "retrieval_query": "Explain vector database embeddings similarity index HNSW metadata filtering Pinecone RAG",
+    "status": "fallback",
+    "fallback_reason": "rewrite_failed:ProviderError",
+    "usage": {},
+    "latency_ms": 136.0
+  },
+  "mode": "local BM25 + single-route weighted RRF; not a completed agent run",
+  "status": "unverified",
+  "missing": [
+    "Pinecone vector scores",
+    "provider rerank scores",
+    "semantic coverage verdict"
+  ],
+  "top_5": [
+    {
+      "chunk_id": "chunk_c515bf4d97e8a409e290",
+      "vector_score": null,
+      "bm25_score": 19.017174437638594,
+      "rrf_score": 0.016129032258064516,
+      "rerank_score": null,
+      "source_weight": 1.2,
+      "hybrid_score": 0.019354838709677417,
+      "source": "TGA-RAG-Handout-03-Vector-Databases (1).pdf",
+      "heading": "Vector databases / HOW NEAREST-NEIGHBOUR / SEARCH WORKS / A VECTOR SEARCH REQUEST / CHOOSE AND TEST\nA VECTOR SEARCH SYSTEM / A PRACTICAL PILOT SCORECARD",
+      "page": 4
+    },
+    {
+      "chunk_id": "chunk_f926b558b775831534d7",
+      "vector_score": null,
+      "bm25_score": 20.540617662838574,
+      "rrf_score": 0.01639344262295082,
+      "rerank_score": null,
+      "source_weight": 1.15,
+      "hybrid_score": 0.01885245901639344,
+      "source": "Week-2-Agentic-AI-Bootcamp-Glossary.pdf",
+      "heading": "IVF / PQ / Hierarchical Navigable Small / 5 \u00b7 Vector Databases / Vector Database / Metadata Filtering / 6 \u00b7 Reranking / Stage 1: Retriever / Top\u201150 Candidates / Stage 2: Reranker / Top\u20115 Final Chunks",
+      "page": 5
+    },
+    {
+      "chunk_id": "chunk_7e413fa674a623083b5a",
+      "vector_score": null,
+      "bm25_score": 16.557984990874793,
+      "rrf_score": 0.015625,
+      "rerank_score": null,
+      "source_weight": 1.2,
+      "hybrid_score": 0.01875,
+      "source": "ai_agent_memory_handout_v2.pdf",
+      "heading": "MODULAR MEMORY ABSTRACTIONS / SEMANTIC MEMORY / RAG / VECTOR DATABASE (SEMANTIC BACKEND) / TIERED MEMORY AGENT FRAMEWORK / CHOOSING THE RIGHT TOOL / AI AGENT MEMORY",
+      "page": 7
+    },
+    {
+      "chunk_id": "chunk_1e0df74111162c280884",
+      "vector_score": null,
+      "bm25_score": 15.792828343378655,
+      "rrf_score": 0.015151515151515152,
+      "rerank_score": null,
+      "source_weight": 1.2,
+      "hybrid_score": 0.01818181818181818,
+      "source": "Vectorless_vs_Vector_Retrieval_Handout.pdf",
+      "heading": "WHAT DOES / THE BIG IDEA / FIELDS\nSQL / STRUCTURED / DO NOT CHOOSE\nBY DATASET SIZE / ) Direct Lookup =) Graph Traversal / &)(X) @) @ & / CONNECTIONS\nGRAPH / WHY THIS MATTERS / Vectorless versus vector retrieval / VECTORLESS RETRIEVAL / Q. + / TEXT / FILTER /\nSTRUCTURED SEARCH / MATCHING\nEVIDENCE / E &) / VECTOR RETRIEVAL / VECTOR SEARCH / SEMANTICALLY\nSIMILAR EVIDENCE / Vector Index Similarity Metadata\nSearch Filtering / VECTORLESS |S STRONG WHEN / VECTOR IS STRONG WHEN",
+      "page": 3
+    },
+    {
+      "chunk_id": "chunk_07f50c1c8f42d65e7ab7",
+      "vector_score": null,
+      "bm25_score": 15.564835310833779,
+      "rrf_score": 0.014925373134328358,
+      "rerank_score": null,
+      "source_weight": 1.2,
+      "hybrid_score": 0.017910447761194027,
+      "source": "TGA-RAG-Handout-03-Vector-Databases (1).pdf",
+      "heading": "Vector databases / VECTOR\nDATABASES / FROM TEXT\nTO NUMERICAL VECTORS / SIMILARITY IN AN EMBEDDING SPACE / WHAT A VECTOR\nDATABASE STORES / ONE SEARCHABLE POLICY-CHUNK RECORD / Vector\n[0.12, -0.34, 0.08, ...]",
+      "page": 1
+    }
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "version": 1,
+  "kind": "curated_week2_navigation",
+  "nodes": [
+    {
+      "id": "grounding",
+      "label": "Beyond Prompting and Grounding",
+      "aliases": [
+        "rag",
+        "grounding",
+        "beyond prompting",
+        "fine tuning",
+        "fine-tuning",
+        "citations"
+      ],
+      "chunk_ids": [
+        "chunk_0e0a5d614162c665a74a",
+        "chunk_7a5b6813a0406411b134",
+        "chunk_4f2b9204a83b56497229",
+        "chunk_614b00be7d3162d20d82"
+      ]
+    },
+    {
+      "id": "context",
+      "label": "Context Engineering",
+      "aliases": [
+        "context engineering",
+        "context window",
+        "context budget",
+        "1m",
+        "million tokens"
+      ],
+      "chunk_ids": [
+        "chunk_45e9e2551602ca26ab31",
+        "chunk_765674ab413faead5b80",
+        "chunk_bd2a850b63aab4211ebb",
+        "chunk_6622ce72dbea5e79817f"
+      ]
+    },
+    {
+      "id": "embeddings",
+      "label": "Embeddings",
+      "aliases": [
+        "embedding",
+        "embeddings",
+        "semantic similarity"
+      ],
+      "chunk_ids": [
+        "chunk_d5977a1445fda24131b0",
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_061767cd01849bbae941",
+        "chunk_8d4f1959e3390c0eeb32"
+      ]
+    },
+    {
+      "id": "vectors",
+      "label": "Vector Databases",
+      "aliases": [
+        "vector database",
+        "vector search",
+        "pinecone",
+        "ann",
+        "hnsw"
+      ],
+      "chunk_ids": [
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290",
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_941e952d8dc36c35a794"
+      ]
+    },
+    {
+      "id": "chunking",
+      "label": "Chunking and Retrieval",
+      "aliases": [
+        "chunk",
+        "chunking",
+        "overlap",
+        "parent-child"
+      ],
+      "chunk_ids": [
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_3060e319741ba05a592e",
+        "chunk_061767cd01849bbae941",
+        "chunk_55d48e50e66fbd2d69d1"
+      ]
+    },
+    {
+      "id": "hybrid",
+      "label": "Hybrid Search",
+      "aliases": [
+        "hybrid",
+        "rrf",
+        "reciprocal rank fusion"
+      ],
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_333472d653cb2a99ea11",
+        "chunk_663e3ea0b4b96fff6e14"
+      ]
+    },
+    {
+      "id": "bm25",
+      "label": "BM25 Keyword Search",
+      "aliases": [
+        "bm25",
+        "keyword",
+        "lexical",
+        "exact term"
+      ],
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_941e952d8dc36c35a794",
+        "chunk_30684629c46969907856",
+        "chunk_767a78e979ecd5d38347"
+      ]
+    },
+    {
+      "id": "reranking",
+      "label": "Reranking",
+      "aliases": [
+        "rerank",
+        "reranking",
+        "cross-encoder"
+      ],
+      "chunk_ids": [
+        "chunk_3c40a95d757978506a6f",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_767a78e979ecd5d38347",
+        "chunk_b83f97e0d1c49671fe78"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "label": "RAG Pipeline Architecture",
+      "aliases": [
+        "rag pipeline",
+        "indexing",
+        "pipeline architecture"
+      ],
+      "chunk_ids": [
+        "chunk_55d48e50e66fbd2d69d1",
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_2e3fd93cc021b2c11a69"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluating Retrieval Quality",
+      "aliases": [
+        "evaluation",
+        "evals",
+        "precision",
+        "recall",
+        "ndcg",
+        "groundedness"
+      ],
+      "chunk_ids": [
+        "chunk_36156c214d2f5eeca2da",
+        "chunk_1dca97987e6a69a57a29",
+        "chunk_70f254c37d0e41bc38fe",
+        "chunk_0cf10d3ced9d6fcf382a"
+      ]
+    },
+    {
+      "id": "graphrag",
+      "label": "GraphRAG and Structured Retrieval",
+      "aliases": [
+        "graphrag",
+        "knowledge graph",
+        "entities",
+        "relationships",
+        "multi-hop"
+      ],
+      "chunk_ids": [
+        "chunk_60db9e3ac733694d2727",
+        "chunk_1e0df74111162c280884",
+        "chunk_cbdf1a346f487319287e",
+        "chunk_01fec42e159127458a3b"
+      ]
+    },
+    {
+      "id": "vectorless",
+      "label": "Vectorless Retrieval",
+      "aliases": [
+        "vectorless",
+        "heading search",
+        "structure search"
+      ],
+      "chunk_ids": [
+        "chunk_1e0df74111162c280884",
+        "chunk_061767cd01849bbae941",
+        "chunk_4a39a436af8eeb707350",
+        "chunk_73fc1deb4e931cd6a6d4"
+      ]
+    },
+    {
+      "id": "agentic",
+      "label": "Agentic RAG",
+      "aliases": [
+        "agentic",
+        "agent loop",
+        "planner",
+        "orchestration",
+        "routing"
+      ],
+      "chunk_ids": [
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_b83f97e0d1c49671fe78",
+        "chunk_cbdf1a346f487319287e",
+        "chunk_bd2a850b63aab4211ebb"
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "Agent Memory",
+      "aliases": [
+        "memory",
+        "episodic",
+        "semantic memory",
+        "procedural"
+      ],
+      "chunk_ids": [
+        "chunk_4f2b9204a83b56497229",
+        "chunk_614b00be7d3162d20d82",
+        "chunk_765674ab413faead5b80",
+        "chunk_1f55c72a3f95d2b06996"
+      ]
+    },
+    {
+      "id": "patterns",
+      "label": "RAG Patterns",
+      "aliases": [
+        "rag patterns",
+        "query rewriting",
+        "decompose",
+        "router",
+        "refusal"
+      ],
+      "chunk_ids": [
+        "chunk_e5c74d70898a6e132d1b",
+        "chunk_e1cde25ef885bcf82cfe",
+        "chunk_792eb78970d3125c6d0d",
+        "chunk_55d48e50e66fbd2d69d1"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "context",
+      "type": "depends_on",
+      "target": "grounding",
+      "chunk_ids": [
+        "chunk_45e9e2551602ca26ab31",
+        "chunk_765674ab413faead5b80",
+        "chunk_0e0a5d614162c665a74a",
+        "chunk_7a5b6813a0406411b134"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "embeddings",
+      "type": "depends_on",
+      "target": "chunking",
+      "chunk_ids": [
+        "chunk_d5977a1445fda24131b0",
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_3060e319741ba05a592e"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "vectors",
+      "type": "depends_on",
+      "target": "embeddings",
+      "chunk_ids": [
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_07f50c1c8f42d65e7ab7"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "hybrid",
+      "type": "depends_on",
+      "target": "vectors",
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "hybrid",
+      "type": "depends_on",
+      "target": "bm25",
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_941e952d8dc36c35a794"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "reranking",
+      "type": "depends_on",
+      "target": "hybrid",
+      "chunk_ids": [
+        "chunk_3c40a95d757978506a6f",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_6622ce72dbea5e79817f"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "pipeline",
+      "type": "depends_on",
+      "target": "grounding",
+      "chunk_ids": [
+        "chunk_55d48e50e66fbd2d69d1",
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_0e0a5d614162c665a74a",
+        "chunk_7a5b6813a0406411b134"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "graphrag",
+      "type": "depends_on",
+      "target": "grounding",
+      "chunk_ids": [
+        "chunk_60db9e3ac733694d2727",
+        "chunk_1e0df74111162c280884",
+        "chunk_0e0a5d614162c665a74a",
+        "chunk_7a5b6813a0406411b134"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "agentic",
+      "type": "depends_on",
+      "target": "pipeline",
+      "chunk_ids": [
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_b83f97e0d1c49671fe78",
+        "chunk_55d48e50e66fbd2d69d1"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "patterns",
+      "type": "depends_on",
+      "target": "pipeline",
+      "chunk_ids": [
+        "chunk_e5c74d70898a6e132d1b",
+        "chunk_e1cde25ef885bcf82cfe",
+        "chunk_55d48e50e66fbd2d69d1",
+        "chunk_e0fbe17d0d28601a136a"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "memory",
+      "type": "depends_on",
+      "target": "context",
+      "chunk_ids": [
+        "chunk_4f2b9204a83b56497229",
+        "chunk_614b00be7d3162d20d82",
+        "chunk_45e9e2551602ca26ab31",
+        "chunk_765674ab413faead5b80"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "chunking",
+      "type": "affects",
+      "target": "embeddings",
+      "chunk_ids": [
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_3060e319741ba05a592e",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_07f50c1c8f42d65e7ab7"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "context",
+      "type": "affects",
+      "target": "grounding",
+      "chunk_ids": [
+        "chunk_45e9e2551602ca26ab31",
+        "chunk_765674ab413faead5b80",
+        "chunk_0e0a5d614162c665a74a",
+        "chunk_7a5b6813a0406411b134"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "reranking",
+      "type": "affects",
+      "target": "evaluation",
+      "chunk_ids": [
+        "chunk_3c40a95d757978506a6f",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_36156c214d2f5eeca2da",
+        "chunk_1dca97987e6a69a57a29"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "memory",
+      "type": "affects",
+      "target": "agentic",
+      "chunk_ids": [
+        "chunk_4f2b9204a83b56497229",
+        "chunk_614b00be7d3162d20d82",
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_b83f97e0d1c49671fe78"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "vectors",
+      "type": "compare_with",
+      "target": "vectorless",
+      "chunk_ids": [
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290",
+        "chunk_1e0df74111162c280884",
+        "chunk_061767cd01849bbae941"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "vectors",
+      "type": "compare_with",
+      "target": "graphrag",
+      "chunk_ids": [
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290",
+        "chunk_60db9e3ac733694d2727",
+        "chunk_1e0df74111162c280884"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "hybrid",
+      "type": "compare_with",
+      "target": "reranking",
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_3c40a95d757978506a6f",
+        "chunk_d5977a1445fda24131b0"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "bm25",
+      "type": "compare_with",
+      "target": "vectors",
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_941e952d8dc36c35a794",
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "grounding",
+      "type": "next_to_learn",
+      "target": "context",
+      "chunk_ids": [
+        "chunk_0e0a5d614162c665a74a",
+        "chunk_7a5b6813a0406411b134",
+        "chunk_45e9e2551602ca26ab31",
+        "chunk_765674ab413faead5b80"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "context",
+      "type": "next_to_learn",
+      "target": "embeddings",
+      "chunk_ids": [
+        "chunk_45e9e2551602ca26ab31",
+        "chunk_765674ab413faead5b80",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_07f50c1c8f42d65e7ab7"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "embeddings",
+      "type": "next_to_learn",
+      "target": "vectors",
+      "chunk_ids": [
+        "chunk_d5977a1445fda24131b0",
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "vectors",
+      "type": "next_to_learn",
+      "target": "chunking",
+      "chunk_ids": [
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_3060e319741ba05a592e"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "chunking",
+      "type": "next_to_learn",
+      "target": "hybrid",
+      "chunk_ids": [
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_3060e319741ba05a592e",
+        "chunk_e52ba0d900d4b939f065"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "hybrid",
+      "type": "next_to_learn",
+      "target": "bm25",
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_6622ce72dbea5e79817f",
+        "chunk_941e952d8dc36c35a794"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "bm25",
+      "type": "next_to_learn",
+      "target": "reranking",
+      "chunk_ids": [
+        "chunk_e52ba0d900d4b939f065",
+        "chunk_941e952d8dc36c35a794",
+        "chunk_3c40a95d757978506a6f",
+        "chunk_d5977a1445fda24131b0"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "reranking",
+      "type": "next_to_learn",
+      "target": "pipeline",
+      "chunk_ids": [
+        "chunk_3c40a95d757978506a6f",
+        "chunk_d5977a1445fda24131b0",
+        "chunk_55d48e50e66fbd2d69d1",
+        "chunk_e0fbe17d0d28601a136a"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "pipeline",
+      "type": "next_to_learn",
+      "target": "evaluation",
+      "chunk_ids": [
+        "chunk_55d48e50e66fbd2d69d1",
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_36156c214d2f5eeca2da",
+        "chunk_1dca97987e6a69a57a29"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "evaluation",
+      "type": "next_to_learn",
+      "target": "graphrag",
+      "chunk_ids": [
+        "chunk_36156c214d2f5eeca2da",
+        "chunk_1dca97987e6a69a57a29",
+        "chunk_60db9e3ac733694d2727",
+        "chunk_1e0df74111162c280884"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "graphrag",
+      "type": "next_to_learn",
+      "target": "vectorless",
+      "chunk_ids": [
+        "chunk_60db9e3ac733694d2727",
+        "chunk_1e0df74111162c280884",
+        "chunk_061767cd01849bbae941"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "vectorless",
+      "type": "next_to_learn",
+      "target": "agentic",
+      "chunk_ids": [
+        "chunk_1e0df74111162c280884",
+        "chunk_061767cd01849bbae941",
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_b83f97e0d1c49671fe78"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "agentic",
+      "type": "next_to_learn",
+      "target": "memory",
+      "chunk_ids": [
+        "chunk_e0fbe17d0d28601a136a",
+        "chunk_b83f97e0d1c49671fe78",
+        "chunk_4f2b9204a83b56497229",
+        "chunk_614b00be7d3162d20d82"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    },
+    {
+      "source": "memory",
+      "type": "next_to_learn",
+      "target": "patterns",
+      "chunk_ids": [
+        "chunk_4f2b9204a83b56497229",
+        "chunk_614b00be7d3162d20d82",
+        "chunk_e5c74d70898a6e132d1b",
+        "chunk_e1cde25ef885bcf82cfe"
+      ],
+      "provenance": "curated navigation; chunk pointers are retrieval candidates"
+    }
+  ]
+}

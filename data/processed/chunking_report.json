@@ -1,0 +1,266 @@
+{
+  "total_chunks": 214,
+  "input_sources": {
+    "pdf": 12,
+    "ocr": 4,
+    "transcript": 2
+  },
+  "token_count_method": "unicode word-or-punctuation tokens (offline; not model BPE)",
+  "chunks_per_source": {
+    "ai_agent_memory_handout_v2.pdf": 8,
+    "Rag_Evals_Handout.pdf": 5,
+    "RAG_Patterns_and_Retrieval_Strategies_Handout.pdf": 8,
+    "TGA-RAG-Handout-01-Beyond-Prompting.pdf": 2,
+    "TGA-RAG-Handout-02-Context-Engineering (1).pdf": 2,
+    "TGA-RAG-Handout-03-Vector-Databases (1).pdf": 2,
+    "TGA-RAG-Handout-04-Chunking-Embedding-Retrieval (1).pdf": 2,
+    "TGA-RAG-Handout-05-Hybrid-Search-Reranking (1).pdf": 2,
+    "TGA-RAG-Handout-06-RAG-Pipeline-Architecture.pdf": 2,
+    "TGA-RAG-Handout-07-Evaluating-Retrieval-Quality.pdf": 2,
+    "TGA-RAG-Handout-08-GraphRAG-Structured-Retrieval.pdf": 2,
+    "Vectorless_vs_Vector_Retrieval_Handout.pdf": 5,
+    "Week_2_Office_Hours_Handout.pdf": 3,
+    "Week_2_Session_1_Live_Chat_Handout.pdf": 8,
+    "Week_2_Session_2_Live_Chat_Handout.pdf": 8,
+    "Week-2-Agentic-AI-Bootcamp-Glossary.pdf": 6,
+    "gen-academy-rag-session-1-transcript.txt": 69,
+    "gen-academy-rag-session-2-transcript.txt": 78
+  },
+  "before_dedup_per_source": {
+    "ai_agent_memory_handout_v2.pdf": 8,
+    "Rag_Evals_Handout.pdf": 5,
+    "RAG_Patterns_and_Retrieval_Strategies_Handout.pdf": 8,
+    "TGA-RAG-Handout-01-Beyond-Prompting.pdf": 2,
+    "TGA-RAG-Handout-02-Context-Engineering (1).pdf": 2,
+    "TGA-RAG-Handout-03-Vector-Databases (1).pdf": 2,
+    "TGA-RAG-Handout-04-Chunking-Embedding-Retrieval (1).pdf": 2,
+    "TGA-RAG-Handout-05-Hybrid-Search-Reranking (1).pdf": 2,
+    "TGA-RAG-Handout-06-RAG-Pipeline-Architecture.pdf": 2,
+    "TGA-RAG-Handout-07-Evaluating-Retrieval-Quality.pdf": 2,
+    "TGA-RAG-Handout-08-GraphRAG-Structured-Retrieval.pdf": 2,
+    "Vectorless_vs_Vector_Retrieval_Handout.pdf": 5,
+    "Week_2_Office_Hours_Handout.pdf": 3,
+    "Week_2_Session_1_Live_Chat_Handout.pdf": 8,
+    "Week_2_Session_2_Live_Chat_Handout.pdf": 8,
+    "Week-2-Agentic-AI-Bootcamp-Glossary.pdf": 6,
+    "gen-academy-rag-session-1-transcript.txt": 69,
+    "gen-academy-rag-session-2-transcript.txt": 78
+  },
+  "duplicates_removed": [],
+  "tokens": {
+    "average": 546.37,
+    "min": 239,
+    "max": 786
+  },
+  "empty_chunks": [],
+  "short_chunks": [
+    {
+      "chunk_id": "chunk_0cf10d3ced9d6fcf382a",
+      "source": "Rag_Evals_Handout.pdf",
+      "tokens": 311
+    },
+    {
+      "chunk_id": "chunk_e2f4a2f1a28b4339dd8c",
+      "source": "Week_2_Session_1_Live_Chat_Handout.pdf",
+      "tokens": 364
+    },
+    {
+      "chunk_id": "chunk_77992de37e795c1a77f5",
+      "source": "Week_2_Session_1_Live_Chat_Handout.pdf",
+      "tokens": 418
+    },
+    {
+      "chunk_id": "chunk_707d6ed15d32c5e8a478",
+      "source": "Week_2_Session_2_Live_Chat_Handout.pdf",
+      "tokens": 399
+    },
+    {
+      "chunk_id": "chunk_730e9adf811e56151935",
+      "source": "Week_2_Session_2_Live_Chat_Handout.pdf",
+      "tokens": 425
+    },
+    {
+      "chunk_id": "chunk_ea4a5e8637f36b463b55",
+      "source": "Week-2-Agentic-AI-Bootcamp-Glossary.pdf",
+      "tokens": 404
+    },
+    {
+      "chunk_id": "chunk_178ee39dc31494975121",
+      "source": "gen-academy-rag-session-1-transcript.txt",
+      "tokens": 239
+    },
+    {
+      "chunk_id": "chunk_3415eb5c151d5338a32b",
+      "source": "gen-academy-rag-session-2-transcript.txt",
+      "tokens": 274
+    },
+    {
+      "chunk_id": "chunk_a336f42da5a537624372",
+      "source": "gen-academy-rag-session-2-transcript.txt",
+      "tokens": 349
+    },
+    {
+      "chunk_id": "chunk_99040515fb9a34752a43",
+      "source": "gen-academy-rag-session-2-transcript.txt",
+      "tokens": 246
+    },
+    {
+      "chunk_id": "chunk_134188ea495d867c6f90",
+      "source": "gen-academy-rag-session-2-transcript.txt",
+      "tokens": 371
+    }
+  ],
+  "forced_splits": 0,
+  "near_duplicate_threshold": 0.92,
+  "parent_sections": 84,
+  "notes": [
+    "Overlap is 100 PDF/OCR tokens or 80 transcript tokens within a parent section; independent sections do not overlap.",
+    "Short chunks retain intact units or section remainders; no padding or invented text is added.",
+    "Headings and section groups are heuristic; OCR artifacts and PDF table/column reading order require review.",
+    "Transcript timestamps are source turn labels, not word-aligned timings. Level mixed is an unclassified default."
+  ],
+  "samples": [
+    {
+      "chunk_id": "chunk_7a5b6813a0406411b134",
+      "source": "TGA-RAG-Handout-01-Beyond-Prompting.pdf",
+      "topic": "Beyond prompting and RAG foundations",
+      "heading": "Beyond prompting and RAG foundations / BEYOND\nPROMPTING / WHAT A PROMPT\nCAN AND CANNOT DO / INSTRUCTIONS AND INFORMATION HAVE DIFFERENT ROLES / HOW GROUNDING\nSUPPLIES EVIDENCE / A BASIC GROUNDED ANSWER",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "level": "mixed",
+      "parent_id": "section_daaf9b0ff73019d3292a",
+      "text": "WEEK 2 | HANDOUT 01\n\nBEYOND\nPROMPTING\n\nWhy enterprise AI needs evidence, access and checks\n\nA clear instruction is a useful beginning. To answer company-specific questions,\nAI also needs relevant information and a system that can retrieve it. Learn where\nprompts help, where they fall short, and how grounding connects an answer to\nevidence.\n\nCan I claim a monitor?\n\nPolicy + evidence\nGrounded answer\n\nMastering Agentic AI Certification\n\nWEEK 2 | HANDOUT 01\n\nWHAT A PROMPT\nCAN AND CANNOT DO\n\nA prompt is the instruction and information supplied to an AI model. It can guide tone, format\nand task behaviour, but it does not create access to unavailable facts.\n\nStart with one employee question\n\nOur fictional employee policy assistant receives: \"Can I claim reimbursement for a\nhome-office monitor?\" The instruction \"Use company policy and answer accurately\" names a\nrequirement. If no policy is available, the system still lacks the evidence needed to meet it.\n\nWhat prompting can improve\n\nWhat prompting cannot supply\n\nA prompt can define the audience, request\na concise answer, specify an output format\nand tell the model to acknowledge\nuncertainty. Clear examples can\ndemonstrate the desired behaviour.\n\nAn instruction cannot automatically fetch\nan internal policy, authenticate an\nemployee or read a live reimbursement\nbalance. These require supplied documents\nor connected systems, with permissions\nenforced by the application.\n\nINSTRUCTIONS AND INFORMATION HAVE DIFFERENT ROLES\n\nInstruction\nExplain the reimbursement rule.\n\nEvidence\nApplicable policy and employee\ndetails.\n\nA requirement to use evidence does not make the evidence available.\n\nA better starting point\n\nSpecify both the task and the evidence route: retrieve the applicable policy, check whether it\nanswers the question, then explain the rule with a source reference. If eligibility depends on\nmissing employee details, ask a focused follow-up.\n\nGood prompts guide behaviour. Reliable company-specific answers also need the\nright information.\n\nMastering Agentic AI Certification\n02\n\nWEEK 2 | HANDOUT 01\n\nHOW GROUNDING\nSUPPLIES EVIDENCE\n\nGrounding means connecting an answer to supplied or retrieved evidence.\nRetrieval-Augmented Generation, or RAG, is one way to provide that evidence at answer\ntime.\n\nRetrieve, augment, generate\n\nRetrieval finds potentially useful information. Augmentation places selected evidence\nalongside the question and instructions. Generation asks the model to produce a response\nusing that context. The company knowledge remains in its source systems and indexes\nrather than being learned afresh by the model.\n\nA BASIC GROUNDED ANSWER\n\nQuestion\n\nContext\nRule + question\n\nAnswer\nExplain + cite\n\nMonitor\neligibility?\n\nRetrieve\nApplicable\npolicy\n\nRAG provides evidence at runtime; it does not retrain the model.\n\nChoose the applicable source\n\nKeep the source attached\n\nRetain document IDs, section names and\nlinks when retrieving passages. This lets\nthe answer cite the evidence and gives a\nreviewer a route back to the underlying\ndocument.\n\nFor the monitor question, search the\ncurrent remote-work policy and identify its\nlocation, employee category and effective\ndate. A related travel policy or an expired\nversion may be a convincing but unsuitable\nmatch.\n\nIllustrative response behaviour\n\nIf the policy lists equipment but omits monitors, the assistant should explain the gap rather\nthan invent eligibility. If the policy requires manager approval, the answer should state that\ncondition. The actual outcome must follow the retrieved policy.\n\nRetrieve applicable evidence, preserve its source, and avoid filling evidence gaps\nwith guesses.\n\nMastering Agentic AI Certification\n03",
+      "token_count": 622,
+      "token_count_method": "unicode word-or-punctuation tokens (offline; not model BPE)",
+      "heading_path": [
+        "Beyond prompting and RAG foundations",
+        "BEYOND\nPROMPTING",
+        "WHAT A PROMPT\nCAN AND CANNOT DO",
+        "INSTRUCTIONS AND INFORMATION HAVE DIFFERENT ROLES",
+        "HOW GROUNDING\nSUPPLIES EVIDENCE",
+        "A BASIC GROUNDED ANSWER"
+      ],
+      "extraction_source": "data/raw/pdfs/TGA-RAG-Handout-01-Beyond-Prompting.pdf",
+      "forced_split": false
+    },
+    {
+      "chunk_id": "chunk_061767cd01849bbae941",
+      "source": "TGA-RAG-Handout-04-Chunking-Embedding-Retrieval (1).pdf",
+      "topic": "Chunking, embeddings and retrieval",
+      "heading": "Chunking, embeddings and retrieval / CHUNK DOCUMENTS\nWITHOUT LOSING MEANING / KEEP A CONDITION WITH ITS RULE / EMBED CONTENT\nWITH A CLEAR CONTRACT",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "level": "mixed",
+      "parent_id": "section_10118dae05a59e29f9ee",
+      "text": "WEEK 2 | HANDOUT 04\n\nCHUNK. EMBED.\n\nRETRIEVE.\n\nPrepare documents so the right evidence can be found\n\nRetrieval quality begins before the first question. How you split, represent and\nindex a document shapes which evidence can be found later. Learn practical\nstrategies and their trade-offs through a fictional remote-work policy.\n\nCHUNK 1\n\nCHUNK 2\n\nCHUNK 3\n\nSearchable evidence\n\nMastering Agentic AI Certification\n\nWEEK 2 | HANDOUT 04\n\nCHUNK DOCUMENTS\nWITHOUT LOSING MEANING\n\nChunking divides a document into smaller retrievable units. The aim is a useful piece of\nevidence, not just a slice that fits a token limit.\n\nKEEP A CONDITION WITH ITS RULE\n\nHeading\nRemote-work equipment\n\nRule\nMonitors may be reimbursed.\n\nOne useful chunk\nHeading + rule + approval\ncondition\n\nCondition\nApproval must be recorded.\n\nFictional policy text. Heading + rule + condition form a useful evidence unit.\n\nKeep the rule and its conditions together\n\nSuppose the remote-work policy lists eligible equipment in one paragraph and an approval\nrequirement in the next. Separating them can retrieve the rule without its condition. Preserve\nheadings, section relationships and the context needed to interpret each passage.\n\nFixed and structure-aware splits\n\nSemantic splits and overlap\n\nFixed-size splitting uses a chosen length,\nusually measured in tokens or characters.\nStructure-aware splitting follows headings,\nparagraphs or other document boundaries.\nBoth need checks for sections that are too\nlong or depend on adjacent content.\n\nSemantic chunking tries to keep related\nstatements together. Overlap repeats some\nboundary text to preserve continuity, but\nincreases storage and duplicate results. No\nmethod or chunk size wins universally;\nevaluate on your documents and questions.\n\nHandle more than plain paragraphs\n\nRetain table headers with rows, preserve numbered procedures and extract PDF text in the\ncorrect reading order. Repeated footers and broken columns can create noisy chunks.\nInspect samples after parsing before embedding the entire collection.\n\nChunk around meaning and document structure, then test whether each unit\nsupports a complete answer.\n\nMastering Agentic AI Certification\n02\n\nWEEK 2 | HANDOUT 04\n\nEMBED CONTENT\nWITH A CLEAR CONTRACT\n\nThe embedding stage converts each searchable unit into a numerical representation. Its\nconfiguration must stay compatible between indexing and querying.\n\nDefine what the model will encode\n\nDecide whether a chunk includes its heading, a short source-grounded context description\nand the passage itself. Save the original text and provenance separately. An added\ndescription can help retrieval, but generated enrichment must be checked for invented or\naltered facts.\n\nMatch the task and language\n\nVersion the representation\n\nEvaluate embedding models on questions\nlike those users actually ask. A model\nsuited to short semantic similarity may not\nbe best for specialist policy queries. Follow\nmodel guidance for query and document\nencoding, normalization and similarity\nmetrics.\n\nRecord the embedding model,\nconfiguration, dimensions and processing\nversion. Do not mix incompatible vectors in\na search space. When these settings\nchange, re-embed affected documents and\nverify query compatibility before switching\nthe application.",
+      "token_count": 545,
+      "token_count_method": "unicode word-or-punctuation tokens (offline; not model BPE)",
+      "heading_path": [
+        "Chunking, embeddings and retrieval",
+        "CHUNK DOCUMENTS\nWITHOUT LOSING MEANING",
+        "KEEP A CONDITION WITH ITS RULE",
+        "EMBED CONTENT\nWITH A CLEAR CONTRACT"
+      ],
+      "extraction_source": "data/raw/pdfs/TGA-RAG-Handout-04-Chunking-Embedding-Retrieval (1).pdf",
+      "forced_split": false
+    },
+    {
+      "chunk_id": "chunk_1dca97987e6a69a57a29",
+      "source": "Rag_Evals_Handout.pdf",
+      "topic": "RAG evaluation",
+      "heading": "RAG evaluation / RAG EVALS / QUERY RETRIEVE GENERATE EVALUATE / TABLE OF CONTENTS / ABOUT THIS HANDBOOK / Executive Summary / Retrieval Evals / Generation Evals / Final Takeaways / EXECUTIVE SUMMARY / WHY IT MATTERS / G Q Y ~ / FIND THE FAILURE IMPROVE RETRIEVAL REDUCE COMPARE CHANGES PREVENT REGRESSIONS",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "level": "mixed",
+      "parent_id": "section_3fee5bfbbb9089ab8ee2",
+      "text": "- THE GEN ACADEMY\nAl HANDBOOK SERIES\n\nRAG EVALS\n\nMeasuring whether your RAG system retrieves the right\nevidence and generates the right answer.\n\nA practical guide to evaluating RAG systems across retrieval\nquality, groundedness, relevance, correctness,\nand end-to-end performance.\n\nQUERY RETRIEVE GENERATE EVALUATE\n\nMEASURE.\nDIAGNOSE.\nIMPROVE.\n\nREADING TIME DIFFICULTY\n15 MINUTES INTERMEDIATE\n\nYou cannot improve a RAG system reliably\nif you cannot measure where it fails. 99\n\nTHE GEN ACADEMY\n\nR THE GEN ACADEMY\n“= AlHANDBOOK SERIES\n\nPAGE 02\n\nTABLE OF CONTENTS\n\nA roadmap to evaluating, diagnosing,\nand improving RAG systems.\n\nla\n\nABOUT THIS HANDBOOK\n\nThis handbook is a practical guide to\nevaluating RAG systems across retrieval\nand generation.\n\nIt is written for builders and engineers\nwho want to move beyond checking\nwhether an answer “looks right” and\nsystematically measure where their\nRAG pipeline succeeds or fails.\n\nREADING TIME\n15 MINUTES\n\nDIFFICULTY\nINTERMEDIATE\n\nSome familiarity with RAG, embeddings,\nretrieval, and LLM workflows is\nrecommended.\n\nAUDIENCE\n\nAl engineers, developers, technical\nleads, and builders designing or\nimproving RAG applications.\n\nPREREQUISITES\n* Basic understanding of RAG\n\n¢ Familiarity with embeddings and retrieval\n\n* Basic understanding of LLM applications\n\n01\n\n02°\n\n03°\n\n04\n05\n\n06 |\n\nExecutive Summary\n\nWhat RAG evaluation is, why it matters,\nand the key evaluation layers.\n\nEvaluate the RAG Pipeline\n\nWhere RAG systems fail and\nwhat to measure at each stage.\n\nRetrieval Evals\n\nPrecision, recall, ranking,\nand context quality.\n\nGeneration Evals\n\nGroundedness, relevance,\ncorrectness, and completeness.\n\nBuilding a RAG Eval System\n\nEval datasets, judges, regression\ntests, and continuous evaluation.\n\nFinal Takeaways\n\nCore principles and a practical\nRAG evaluation checklist.\n\n“px. THE GEN ACADEMY\n“*# Al HANDBOOK SERIES PAGE 0%\n\nEXECUTIVE SUMMARY\n\nRAG evaluation measures whether a THE RAG EVAL MODEL\n\nsystem retrieves the right evidence\nand uses that evidence to generate\na useful answer. m4 a4 7 —_\n\nRoads apewenerepe hes get QUERY RETRIEVE | CONTEXT GENERATE § ANSWER\ntell you whether the pipeline is reliable.\n\nEvaluation helps separate retrieval —-- | | —\n\nfailures from generation failures, so RETRIEVAL EVALS GENERATION EVALS END-TO-END EVALS\n\nDid we find the Did we use the Did we answer\nright evidence? evidence correctly? the user well?\n\nyou know what to improve.\n\nWHAT ARE RAG EVALS?\n\nRAG evals are systematic tests used to measure the quality of a Retrieval-Augmented\nGeneration pipeline. Instead of relying on whether responses simply “look good,”\n\nthey provide measurable signals for retrieval quality, groundedness, relevance,\ncorrectness, and overall system performance.\n\nWHY IT MATTERS\nG Q Y ~\nFIND THE FAILURE IMPROVE RETRIEVAL REDUCE COMPARE CHANGES PREVENT REGRESSIONS\n\nIdentify whether Measure whether Uo ene nee Evaluate changes Catch cases where\n\nthe problem begins relevant evidence Check whether to chunking, a system change\nin retrieval or is found and generated claims retrieval, reranking, improves some\ngeneration. ranked well. are supported by prompts, and queries but makes\nretrieved context. models. others worse.",
+      "token_count": 558,
+      "token_count_method": "unicode word-or-punctuation tokens (offline; not model BPE)",
+      "heading_path": [
+        "RAG evaluation",
+        "RAG EVALS",
+        "QUERY RETRIEVE GENERATE EVALUATE",
+        "TABLE OF CONTENTS",
+        "ABOUT THIS HANDBOOK",
+        "Executive Summary",
+        "Retrieval Evals",
+        "Generation Evals",
+        "Final Takeaways",
+        "EXECUTIVE SUMMARY",
+        "WHY IT MATTERS / G Q Y ~ / FIND THE FAILURE IMPROVE RETRIEVAL REDUCE COMPARE CHANGES PREVENT REGRESSIONS"
+      ],
+      "extraction_source": "data/processed/ocr/Rag_Evals_Handout.txt",
+      "forced_split": false
+    },
+    {
+      "chunk_id": "chunk_941e952d8dc36c35a794",
+      "source": "Vectorless_vs_Vector_Retrieval_Handout.pdf",
+      "topic": "Vectorless versus vector retrieval",
+      "heading": "Vectorless versus vector retrieval / QUESTION IDENTIFY CHOOSE\nINFORMATION NEED RETRIEVAL / WORDS — LEXICAL MEANING — VECTOR FIELDS — SQL CONNECTIONS — GRAPH / DATABASE = RETRIEVAL STRATEGY / TABLE OF CONTENTS / ABOUT THIS HANDBOOK / Executive Summary / Hybrid & Multi-Source Retrieval / Final Takeaways / EXECUTIVE SUMMARY / THE RETRIEVAL MENTAL MODEL / CHOOSE\nTHE SIGNAL / RETRIEVE\nEVIDENCE / WORDS\nLEXICAL / FULL-TEXT",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "level": "mixed",
+      "parent_id": "section_ae9a81f6b108ab8c36f5",
+      "text": "THE GEN ACADEMY\n\nAl HANDBOOK SERIES\n\nVECTORLESS Vs\nVECTOR RETRIEVAL\n\nWhere SQL, Vector & Graph Databases Fit\n\nNot every retrieval problem requires dense embeddings. Some questions\ndepend on exact words, some on semantic meaning, some on structured\nfields, and others on relationships.\n\nPAGE 01\n\nThe goal is not to choose one database for everything.\nIt is to retrieve the right evidence using the right signal.\n\n_— ——. — ——. ——_—__——.\ni\n|\n\n>\nae\n\nQUESTION IDENTIFY CHOOSE\nINFORMATION NEED RETRIEVAL\n\neo oy\n\nWORDS — LEXICAL MEANING — VECTOR FIELDS — SQL CONNECTIONS — GRAPH\n\nFind exact terms Find content similar Find facts in Find relationships\nand phrases. in meaning. structured records.\n\nDATABASE = RETRIEVAL STRATEGY\n\nA single data platform may support multiple retrieval methods\nsuch as lexical search, vector search, SQL queries, or graph traversal.\n\nREADING TIME DIFFICULTY\n15 MINUTES ll INTERMEDIATE\n\nThe best retrieval architecture starts with the question, oa\nnot the database.\n— THE GEN ACADEMY\n\npy. THE GEN ACADEMY\n““¥ Al HANDBOOK SERIES\n\n4\n\nPAGE 02\n\nTABLE OF CONTENTS\n\nA roadmap to choosing the right retrieval architecture\n\nfor your data and questions.\n\na\n\nABOUT THIS HANDBOOK\n\nThis handbook explains vectorless and vector\nretrieval, and where SQL, vector, and graph\nsystems fit.\n\nIt is written for builders who want to choose\nretrieval strategies based on the evidence a\nquery actually requires, rather than defaulting\nto one database or retrieval method for\nevery problem.\n\nCONTENTS\n\nExecutive Summary\n\nThe retrieval landscape and 03\nthe core mental model.\n\nREADING TIME\n15 MINUTES\n\nVectorless vs Vector Retrieval\n\nExact signals versus 04\nsemantic similarity.\n\nDIFFICULTY\nINTERMEDIATE\n\nSome familiarity with RAG, databases,\nembeddings, and search is recommended.\n\nSQL vs Vector vs Graph\n\nThree data models and 05\ntheir retrieval strengths.\n\nAUDIENCE\n\nAl engineers, developers, technical leads,\nand builders designing retrieval systems\nfor Al applications.\n\nHybrid & Multi-Source Retrieval\n\nHow multiple retrieval 06\nsignals can work together.\n\nPREREQUISITES\n¢ Basic understanding of RAG\ne Familiarity with databases\n\ne Basic understanding of embeddings\nand search\n\nChoosing the Right Strategy\n\nA practical decision framework O07\nfor retrieval architecture.\n\nFinal Takeaways\n\nCore principles and 08\na builder checklist.\n\n‘N\n\nRx. THE GEN ACADEMY\n\\~ Al HANDBOOK SERIES\n\nPAGE 03\n\nEXECUTIVE SUMMARY\n\nRetrieval is not one technology. A system can find evidence using exact text,\nsemantic similarity, structured queries, relationships, or a combination of these signals.\nThe right approach depends on what makes information relevant to the question being asked.\n\nTHE RETRIEVAL MENTAL MODEL\n\nQUESTION\n\n—>\n\nWHAT DOES\nRELEVANCE MEAN?\n\n_<\n\nCHOOSE\nTHE SIGNAL\nRETRIEVE\nEVIDENCE\n\nAa\n\nWORDS\nLEXICAL / FULL-TEXT\n\nFind exact terms, phrases,\nidentifiers, and domain-\nspecific language.\n\nExamples:\nBM25 - Keyword Search -\nFull-Text Search",
+      "token_count": 517,
+      "token_count_method": "unicode word-or-punctuation tokens (offline; not model BPE)",
+      "heading_path": [
+        "Vectorless versus vector retrieval",
+        "QUESTION IDENTIFY CHOOSE\nINFORMATION NEED RETRIEVAL",
+        "WORDS — LEXICAL MEANING — VECTOR FIELDS — SQL CONNECTIONS — GRAPH",
+        "DATABASE = RETRIEVAL STRATEGY",
+        "TABLE OF CONTENTS",
+        "ABOUT THIS HANDBOOK",
+        "Executive Summary",
+        "Hybrid & Multi-Source Retrieval",
+        "Final Takeaways",
+        "EXECUTIVE SUMMARY",
+        "THE RETRIEVAL MENTAL MODEL",
+        "CHOOSE\nTHE SIGNAL / RETRIEVE\nEVIDENCE",
+        "WORDS\nLEXICAL / FULL-TEXT"
+      ],
+      "extraction_source": "data/processed/ocr/Vectorless_vs_Vector_Retrieval_Handout.txt",
+      "forced_split": false
+    },
+    {
+      "chunk_id": "chunk_1032dec47d82106bc9a3",
+      "source": "gen-academy-rag-session-1-transcript.txt",
+      "topic": "RAG Session 1",
+      "heading": "RAG Session 1",
+      "page": null,
+      "pages": [],
+      "level": "mixed",
+      "parent_id": "section_ad6eb27d6a33aa2879c5",
+      "text": "Well, happy Saturday for folks who are joining now. I'm gonna quickly share my screen, and we'll get started.\n\nOkay, awesome. So, folks, last week we covered all the GenAI LLM fundamentals, and this week is going to be all about context engineering and RAG.\n\nAnd there's a specific reason why we have designed the curriculum in this specific way, because it builds one on top of the other, right? Like, and a lot of you were asking this even in the previous session regarding the projects.\n\nThe reason we have deliberately designed it in this way is because when you do it this way, you can also build upon your projects. So, the\n\nprojects that you're going to be working in week one, it's mostly going to be Vipe-coded, very, very, like, you know, lightweight application, which can be, like, your prototype, or like a V1 of what you're building.\n\nAnd over these weeks, Everything that we are going to be teaching you, that compounds\n\nLayer by layer, into the same application if you want, or you could totally choose to build a completely different application on a completely different use case. It's totally up to you.\n\nBut it sort of, like, layers one on top of the other, so that way, it is going to help you understand how you incrementally increase the complexity on building these systems. So we wanted to be intentional about it, and that's exactly why we have prepared it this way, right? So this week, we're going to be covering context engineering and RAG, which primarily solves for what is the data which your agent\n\nas…\n\navailable, or your model has available, using which it's able to produce certain kind of results, right? That's what's the logic for context engineering, and RAG being one of the methodologies for you to do that.\n\nNow, before we get into everything, just wanted to understand how are people feeling so far? It's only been week one. I am, really hoping people are somewhere in the middle, or on the right. Over the next few weeks, I am sure you'll get to the left.\n\nSo, just for now, I'm hoping you're at least on the center or the right.\n\nI get very excited to see people are bummed.\n\nYou should be pumped.\n\nThere's just so many new things to learn.\n\nAn Amol is also bumped. Amol.\n\nTrying to connect the threads, okay. Codex is helping, awesome.",
+      "token_count": 518,
+      "token_count_method": "unicode word-or-punctuation tokens (offline; not model BPE)",
+      "heading_path": [
+        "RAG Session 1"
+      ],
+      "extraction_source": "data/raw/transcripts/gen-academy-rag-session-1-transcript.txt",
+      "forced_split": false,
+      "session": "RAG Session 1",
+      "speakers": [
+        "Aishwarya Srinivasan"
+      ],
+      "start_time": "00:00:08",
+      "end_time": "00:02:36"
+    }
+  ]
+}

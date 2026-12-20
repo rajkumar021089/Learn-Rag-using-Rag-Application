@@ -1,0 +1,343 @@
+[
+  {
+    "question": "what is vector DB?",
+    "recorded_at": "2026-12-20 16:35:58",
+    "status": "refused",
+    "trace_id": "07cc8c4f-7655-47b1-b7d5-822527b6fb46",
+    "rewrite_recorded": false,
+    "attempt": 0,
+    "rerank_status": "success",
+    "self_checks": [
+      {
+        "attempt": 0,
+        "supported": true,
+        "chunk_ids": [
+          "chunk_07f50c1c8f42d65e7ab7",
+          "chunk_d017d5c947a5a42338be",
+          "chunk_2e3fd93cc021b2c11a69",
+          "chunk_aa6a1d3d1481ca0150c3",
+          "chunk_5729b69473224ecb21de"
+        ],
+        "reason": "evidence_coverage_passed"
+      }
+    ],
+    "reflections": [
+      {
+        "attempt": 0,
+        "supported": false,
+        "reason": "generation_failed:ValueError"
+      }
+    ],
+    "top5": [
+      {
+        "chunk_id": "chunk_07f50c1c8f42d65e7ab7",
+        "vector_score": 0.73821342,
+        "bm25_score": 2.3240836362546133,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.03557105492589364,
+        "rerank_score": 0.8,
+        "source": "TGA-RAG-Handout-03-Vector-Databases (1).pdf",
+        "page": 1,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_d017d5c947a5a42338be",
+        "vector_score": 0.755384564,
+        "bm25_score": 2.2559531980592666,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.022163503019844693,
+        "rerank_score": 0.8,
+        "source": "gen-academy-rag-session-1-transcript.txt",
+        "page": null,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_2e3fd93cc021b2c11a69",
+        "vector_score": null,
+        "bm25_score": 4.624068817554701,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.017910447761194027,
+        "rerank_score": 0.8,
+        "source": "ai_agent_memory_handout_v2.pdf",
+        "page": 5,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_aa6a1d3d1481ca0150c3",
+        "vector_score": null,
+        "bm25_score": 4.16689116268862,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.016901408450704224,
+        "rerank_score": 0.8,
+        "source": "ai_agent_memory_handout_v2.pdf",
+        "page": 4,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_5729b69473224ecb21de",
+        "vector_score": 0.707138181,
+        "bm25_score": 4.91304823773268,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.02256787330316742,
+        "rerank_score": 0.5,
+        "source": "gen-academy-rag-session-1-transcript.txt",
+        "page": null,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      }
+    ]
+  },
+  {
+    "question": "What is RRF?",
+    "recorded_at": "2026-12-20 16:40:15",
+    "status": "refused",
+    "trace_id": "3d6d21ec-d1c2-4edc-aa6e-a0b15936e2ec",
+    "rewrite_recorded": false,
+    "attempt": 2,
+    "rerank_status": "success",
+    "self_checks": [
+      {
+        "attempt": 0,
+        "supported": true,
+        "chunk_ids": [
+          "chunk_e52ba0d900d4b939f065",
+          "chunk_6622ce72dbea5e79817f",
+          "chunk_f926b558b775831534d7",
+          "chunk_deed716f4df9da2589e1",
+          "chunk_333472d653cb2a99ea11"
+        ],
+        "reason": "evidence_coverage_passed"
+      },
+      {
+        "attempt": 1,
+        "supported": false,
+        "chunk_ids": [],
+        "reason": "no_verified_relevant_evidence"
+      },
+      {
+        "attempt": 2,
+        "supported": true,
+        "chunk_ids": [
+          "chunk_e52ba0d900d4b939f065",
+          "chunk_deed716f4df9da2589e1",
+          "chunk_6622ce72dbea5e79817f",
+          "chunk_663e3ea0b4b96fff6e14",
+          "chunk_3c40a95d757978506a6f"
+        ],
+        "reason": "evidence_coverage_passed"
+      }
+    ],
+    "reflections": [
+      {
+        "attempt": 0,
+        "supported": false,
+        "reason": "generation_failed:ValueError"
+      },
+      {
+        "attempt": 2,
+        "supported": false,
+        "reason": "generation_failed:ValueError"
+      }
+    ],
+    "top5": [
+      {
+        "chunk_id": "chunk_e52ba0d900d4b939f065",
+        "vector_score": 0.82932651,
+        "bm25_score": 22.049515749970126,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.038422131147540985,
+        "rerank_score": 0.8,
+        "source": "TGA-RAG-Handout-05-Hybrid-Search-Reranking (1).pdf",
+        "page": 1,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_deed716f4df9da2589e1",
+        "vector_score": 0.805689752,
+        "bm25_score": 19.543453015777544,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.0315136476426799,
+        "rerank_score": 0.8,
+        "source": "Week_2_Session_1_Live_Chat_Handout.pdf",
+        "page": 7,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_6622ce72dbea5e79817f",
+        "vector_score": null,
+        "bm25_score": 16.92766844306843,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.01885245901639344,
+        "rerank_score": 0.8,
+        "source": "Week-2-Agentic-AI-Bootcamp-Glossary.pdf",
+        "page": 3,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_663e3ea0b4b96fff6e14",
+        "vector_score": null,
+        "bm25_score": 9.933831465048348,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.017391304347826087,
+        "rerank_score": 0.8,
+        "source": "Week_2_Office_Hours_Handout.pdf",
+        "page": 1,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_3c40a95d757978506a6f",
+        "vector_score": null,
+        "bm25_score": 6.861244351449971,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.016,
+        "rerank_score": 0.8,
+        "source": "TGA-RAG-Handout-05-Hybrid-Search-Reranking (1).pdf",
+        "page": 4,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      }
+    ]
+  },
+  {
+    "question": "What is GraphRAG?",
+    "recorded_at": "2026-12-20 16:38:49",
+    "status": "refused",
+    "trace_id": "08a40560-8036-4a63-9e87-e277ab9843da",
+    "rewrite_recorded": false,
+    "attempt": 2,
+    "rerank_status": "fallback",
+    "self_checks": [
+      {
+        "attempt": 0,
+        "supported": true,
+        "chunk_ids": [
+          "chunk_60db9e3ac733694d2727",
+          "chunk_cbdf1a346f487319287e",
+          "chunk_707d6ed15d32c5e8a478",
+          "chunk_dc451e537f27b78f71cf",
+          "chunk_7899d2a478ea86a070b6"
+        ],
+        "reason": "evidence_coverage_passed"
+      },
+      {
+        "attempt": 1,
+        "supported": true,
+        "chunk_ids": [
+          "chunk_707d6ed15d32c5e8a478",
+          "chunk_60db9e3ac733694d2727",
+          "chunk_cbdf1a346f487319287e",
+          "chunk_b83f97e0d1c49671fe78",
+          "chunk_01fec42e159127458a3b"
+        ],
+        "reason": "evidence_coverage_passed"
+      },
+      {
+        "attempt": 2,
+        "supported": false,
+        "chunk_ids": [],
+        "reason": "no_verified_relevant_evidence"
+      }
+    ],
+    "reflections": [
+      {
+        "attempt": 0,
+        "supported": false,
+        "reason": "unsupported_answer_claims",
+        "unsupported_fields": [
+          "aishwarya_concept",
+          "arvind_builder",
+          "example",
+          "next_concept",
+          "quiz_question"
+        ]
+      },
+      {
+        "attempt": 1,
+        "supported": false,
+        "reason": "unsupported_answer_claims",
+        "unsupported_fields": [
+          "aishwarya_concept",
+          "arvind_builder",
+          "example",
+          "next_concept",
+          "quiz_question"
+        ]
+      },
+      {
+        "attempt": 2,
+        "supported": false,
+        "reason": "no_verified_relevant_evidence"
+      }
+    ],
+    "top5": [
+      {
+        "chunk_id": "chunk_60db9e3ac733694d2727",
+        "vector_score": 0.8751899,
+        "bm25_score": null,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.019672131147540982,
+        "rerank_score": null,
+        "source": "TGA-RAG-Handout-08-GraphRAG-Structured-Retrieval.pdf",
+        "page": 1,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_01fec42e159127458a3b",
+        "vector_score": 0.839173436,
+        "bm25_score": null,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.01935483870967742,
+        "rerank_score": null,
+        "source": "TGA-RAG-Handout-08-GraphRAG-Structured-Retrieval.pdf",
+        "page": 3,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_cbdf1a346f487319287e",
+        "vector_score": 0.868918598,
+        "bm25_score": 14.755545230952613,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.01885245901639344,
+        "rerank_score": null,
+        "source": "Week-2-Agentic-AI-Bootcamp-Glossary.pdf",
+        "page": 9,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_1e0df74111162c280884",
+        "vector_score": null,
+        "bm25_score": null,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.01875,
+        "rerank_score": null,
+        "source": "Vectorless_vs_Vector_Retrieval_Handout.pdf",
+        "page": 3,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      },
+      {
+        "chunk_id": "chunk_f926b558b775831534d7",
+        "vector_score": 0.836504221,
+        "bm25_score": 3.1337527417559476,
+        "rrf_score": null,
+        "source_weight": null,
+        "hybrid_score": 0.018548387096774192,
+        "rerank_score": null,
+        "source": "Week-2-Agentic-AI-Bootcamp-Glossary.pdf",
+        "page": 5,
+        "metadata_origin": "current corpus lookup by recorded chunk_id"
+      }
+    ]
+  }
+]

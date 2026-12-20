@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/indexes/
+*.log
+data/processed/embeddings.jsonl
+data/processed/indexing_report.json
+data/processed/retrieval_report.json
+data/processed/agent_report.json
+data/app.db
+data/app.db-*

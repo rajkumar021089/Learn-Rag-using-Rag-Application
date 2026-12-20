@@ -1,0 +1,518 @@
+--- PAGE 1 ---
+gs
+
+Source Knowledge .
+
+MASTERING AGENTIC Al « DEC COHORT « WEEK 2
+
+0
+
+FFICE HOURS
+
+“Zaza
+
+»& A HANDBOOK
+
+Feedback
+
+.
+
+RAG Foundations
+
+THE GEN
+
+ACADEMY.
+
+How do | handle important knowledge that
+exists only in people's heads?
+
+Start by documenting it. Speak with subject matter
+experts and capture rules, exceptions, definitions, and
+examples. An agent cannot reliably apply
+organization-specific information that it has never
+received.
+
+What if we discover missing knowledge
+only after people use the agent?
+
+Use those interactions to improve the knowledge base.
+
+Review corrections with subject matter experts,
+document the missing information, and test the
+updated system. Feedback becomes useful context
+only when your application captures and supplies it.
+
+Can | use retrieval without a generation
+model?
+
+Yes. If returning relevant documents or passages
+satisfies the task, you can build a search application.
+Adding a generation model lets the system synthesize
+retrieved information into an answer. Retrieval alone is
+not the full RAG process.
+
+Should | embed every document ina large
+enterprise knowledge base?
+
+Start with the questions the system needs to answer
+and the sources most likely to contain those answers.
+Use a manageable subset first. Choose search
+methods and metadata based on the data, then
+expand when evaluation reveals gaps.
+
+INTERVIEW
+
+Capture expert
+knowledge
+
+Vv
+
+DOCUMENT
+
+Record rules and
+exceptions
+
+v
+
+PROTOTYPE
+
+Try real user questions
+
+Vv
+
+REVIEW
+Check corrections
+
+Vv
+
+RETEST
+
+Verify the updated
+system
+
+Ww
+
+Better answers begin
+with relevant,
+documented knowledge.
+
+Oe _
+
+--- PAGE 2 ---
+a
+
+MASTERING AGENTIC Al « DEC COHORT « WEEK 2
+
+RETRIEVE
+USEFUL CON TEX)
+
+Ranking .
+
+Context Selection
+
+.
+
+“Zaza
+
+Permissions
+
+THE GEN
+ACADEMY.
+
+What determines the initial order of
+retrieved chunks?
+
+Vector search ranks candidates using the configured
+similarity or distance metric. Hybrid search can
+combine keyword and vector results. Reciprocal Rank
+Fusion merges ranked result lists; a cross-encoder
+reranker separately scores query-document relevance.
+
+Does every RAG pipeline need areranker?
+
+No. A basic pipeline can work without one. A reranker
+examines retrieved candidates more closely and can
+improve which passages reach the model. Test
+whether the quality inprovement justifies the extra
+latency and cost.
+
+Who decides how much context to
+retrieve?
+
+In a basic RAG pipeline, you configure settings such as
+top-k, which controls how many results are returned.
+Evaluate whether that context is sufficient. More
+chunks can add useful evidence or distracting noise.
+Agentic retrieval can make this process more dynamic.
+
+Where should | handle duplicate content?
+
+Handle duplicates during ingestion where possible,
+and remove redundant retrieved passages before
+generation. Repeated content consumes tokens
+without adding evidence. Preserve source and
+permission information when consolidating duplicate
+records.
+
+How do! prevent users from retrieving
+restricted documents?
+
+Enforce access controls in the application and retrieval
+layer. Use the authenticated user's permissions to
+filter eligible documents and chunks before they reach
+the model A prompt telling the model to hide
+restricted information is not an access-control
+mechanism.
+
+1°
+
+RELEVANT
+
+Does it answer the
+query?
+
+PERMITTED
+Can this user access it?
+
+DISTINCT
+
+Does it add new
+evidence?
+
+SUFFICIENT
+
+Is key information
+present?
+
+Retrieve relevant,
+Ww permitted evidence.
+
+Keep the context useful.
+COMES
+
+--- PAGE 3 ---
+a
+
+Vector Meaning .
+
+MASTERING AGENTIC Al « DEC COHORT « WEEK 2
+
+EMBEDDINGS
+& MODEL CHANGES
+
+Multimodal Data
+
+“Zaza
+
+Model Changes
+
+THE GEN
+ACADEMY.
+
+Does each embedding dimension
+represent a named attribute?
+
+Usually not for dense embeddings. Dimensions are
+learned numerical features, not predefined columns
+such as "person," "place," or "topic." Meaning is
+represented across the vector, so individual
+coordinates generally do not have simple
+human-readable labels.
+
+Must query and document embeddings use
+the same model?
+
+They must be compatible within the same embedding
+space. Usually, this means using the same embedding
+model with its prescribed query and document
+settings. Some systems use different encoders trained
+together; unrelated models are not interchangeable.
+
+How can | retrieve across text, images,
+and other formats?
+
+Use a suitable multimodal embedding system or
+separate retrieval pipelines for different data types.
+Route each query to the appropriate pipeline, or split a
+complex query into smaller parts. Keep query
+embeddings compatible with the index being
+searched.
+
+What happens when I! change the
+embedding model?
+
+When the new model uses a different embedding
+space, regenerate the document embeddings and
+rebuild or repopulate the corresponding index. Update
+query embedding at the same time. Test retrieval
+quality before switching the application over.
+
+Is changing the generation model equally
+disruptive?
+
+Usually, it does not require rebuilding the vector index.
+However, check the new model's input format, context
+limits, tool support, prompts, and output behaviour. An
+easier integration does not remove the need for
+evaluation.
+
+EQ
+&
+
+EMBEDDINGS
+
+Check vector
+compatibility
+
+INDEX
+
+Plan any required
+rebuild
+
+GENERATION
+
+Check inputs and
+behaviour
+
+EVALUATION
+Test before switching
+
+Embedding changes
+Ww and generation changes
+need different checks.
+
+Oe _
+
+--- PAGE 4 ---
+e KE
+
+Versioning .
+
+MASTERING AGENTIC Al « DEC COHORT « WEEK 2
+
+EP KNOWLEDGE “~’
+
+CURRENT
+
+Freshness
+
+.
+
+Incremental Updates
+
+THE GEN
+ACADEMY.
+
+Should | delete outdated documents?
+
+It depends on the use case. Preserve older versions
+when historical questions matter, and remove or
+exclude obsolete records when appropriate. Store
+version and effective-date metadata so the system
+can distinguish current information from historical
+information.
+
+How often should | refresh the index?
+
+Match the update frequency to how quickly the source
+changes and how much delay the application can
+tolerate. Scheduled batches may suit slowly changing
+documents. Time-sensitive information may need more
+frequent or event-driven updates.
+
+Will anew document automatically
+replace a similar existing document?
+
+No. Semantic similarity does not determine
+replacement. Your ingestion logic and database
+operations decide whether to add, update, or delete
+records. Stable document and chunk IDs help connect
+updates to the correct source.
+
+Can | avoid re-embedding unchanged
+content?
+
+Yes. Track source IDs and content hashes to identify
+unchanged material. Reprocess affected chunks when
+content changes, and handle removed records
+explicitly. Changes to the embedding model or
+preprocessing may still require a broader rebuild.
+
+— DETECT
+Q Identify source changes
+
+ae COMPARE
+= {o> Check IDs and hashes
+
+UPDATE
+
+Add, revise, or remove
+
+fl VERIFY
+ol] Check freshness and
+
+retrieval
+
+se Freshness depends
+
+on a maintained
+ingestion pipeline.
+eaten
+
+--- PAGE 5 ---
+/ MASTERING AGENTIC Al - DEC COHORT + WEEK 2
+a”
+
+~ IMPROVE WITH ~~’
+EVALUATION
+
+Model Selection . Golden Datasets . Quality & Cost
+
+How should | choose a model for my
+application?
+
+alll Use public benchmarks to shortlist candidates, then
+
+test them on representative tasks from your
+application. Compare quality, latency, and cost. DEFINE
+
+Evaluate newly released models against your existing = S oe
+baseline before deciding to switch. = ) et success criteria
+
+wv
+
+What is a golden dataset?
+
+It is a curated set of representative test inputs with TEST
+= trusted reference answers or clear success criteria. Use representative
+= (@) For a coding application, it could contain tasks and Q tasks
+
+expected behaviours. It is not simply the existing
+
+codebase. v
+
+Do chunking and retrieval choices still => ane F
+
+matter with stronger models? =@, ocate the failures
+= Yes. Start with a simple pipeline and inspect its o
+
+failures. Check whether retrieval supplies the
+necessary evidence and whether generation uses it
+correctly. Adjust chunking, retrieval, prompts, or xX CHANGE
+
+models based on the problem you observe. Try a focused
+improvement
+
+What is an ablation study? v
+— It tests a component's contribution by removing or
+disabling it while keeping the rest of the experiment el T IL
+as consistent as possible. For example, compare the all Measure against the
+same pipeline with and without reranking on the same $9} baseline
+
+dataset. Evaluations measure the resulting difference.
+
+How can | reduce cost without damaging
+answer quality?
+
+Test smaller context sets, remove redundant material, sc Change the system
+and consider caching or cheaper models where based on measured
+appropriate. Track quality alongside token usage, failures and improvements.
+
+latency, and cost. Accept an optimization only when _
+the system still meets the task's requirements.
+
+THE GEN
+ACADEMY.
+
+--- PAGE 6 ---
+MASTERING AGENTIC Al « DEC COHORT « WEEK 2
+
+“Zaza
+
+= BUILD YOUR
+WEEK 2 PROJECT
+
+THE GEN
+
+ACADEMY.
+
+Can | build on my Week 1 research-paper
+project?
+Yes. You could add retrieval over the papers or explore
+
+relationships between papers, topics, authors, and
+research groups. Choose an extension that helps you
+
+apply Week 2 concepts and answers a clear user need.
+
+Can an LLM help create a research-paper
+graph?
+
+Yes. Define the information and relationships you want
+to extract, then start with a small set of papers.
+Review the extracted metadata and connections
+against the sources. Correct missing or unsupported
+relationships before expanding.
+
+Does the Week 2 project require multiple
+agents or extra tools?
+
+No. Graph-based retrieval does not inherently require
+multiple agents. Start with a simple pipeline or a single
+agent. Add tools or coordination only when they solve
+a specific problem in your use case.
+
+Do | have to write every part of the RAG
+pipeline myself?
+
+No. You can use libraries, managed services, and a
+coding assistant to connect ingestion, chunking,
+embedding, storage, retrieval, and generation. A
+workflow platform is another option. Understand what
+each component does and verify the complete flow.
+
+Where can | find support, and when are the
+next topics covered?
+
+Find the shared NotebookLM resources in Maven and
+use Discord for follow-up questions. Week 3 covers
+agent patterns and human-in-the-loop design, Week 4
+covers evaluations, and Week 5 includes local models.
+Detailed deployment is a separate workshop topic.
+
+= SELECT
+Choose a few papers
+
+Vv
+
+EXTRACT
+Identify useful metadata
+
+v
+
+CONNECT
+
+Build source-backed
+links
+
+Vv
+
+REVIEW
+
+Inspect the
+relationships
+
+=O,
+
+Vv
+
+fl TEST
+oll Try real research
+
+questions
+
+Start small.
+Ww Inspect the results.
+Add what helps.
+
+Oe _

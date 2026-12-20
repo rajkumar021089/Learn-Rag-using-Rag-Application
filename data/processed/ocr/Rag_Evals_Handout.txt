@@ -1,0 +1,760 @@
+--- PAGE 1 ---
+- THE GEN ACADEMY
+Al HANDBOOK SERIES
+
+RAG EVALS
+
+Measuring whether your RAG system retrieves the right
+evidence and generates the right answer.
+
+A practical guide to evaluating RAG systems across retrieval
+quality, groundedness, relevance, correctness,
+and end-to-end performance.
+
+QUERY RETRIEVE GENERATE EVALUATE
+
+MEASURE.
+DIAGNOSE.
+IMPROVE.
+
+READING TIME DIFFICULTY
+15 MINUTES INTERMEDIATE
+
+You cannot improve a RAG system reliably
+if you cannot measure where it fails. 99
+
+THE GEN ACADEMY
+
+--- PAGE 2 ---
+R THE GEN ACADEMY
+“= AlHANDBOOK SERIES
+
+PAGE 02
+
+TABLE OF CONTENTS
+
+A roadmap to evaluating, diagnosing,
+and improving RAG systems.
+
+la
+
+ABOUT THIS HANDBOOK
+
+This handbook is a practical guide to
+evaluating RAG systems across retrieval
+and generation.
+
+It is written for builders and engineers
+who want to move beyond checking
+whether an answer “looks right” and
+systematically measure where their
+RAG pipeline succeeds or fails.
+
+READING TIME
+15 MINUTES
+
+DIFFICULTY
+INTERMEDIATE
+
+Some familiarity with RAG, embeddings,
+retrieval, and LLM workflows is
+recommended.
+
+AUDIENCE
+
+Al engineers, developers, technical
+leads, and builders designing or
+improving RAG applications.
+
+PREREQUISITES
+* Basic understanding of RAG
+
+¢ Familiarity with embeddings and retrieval
+
+* Basic understanding of LLM applications
+
+01
+
+02°
+
+03°
+
+04
+05
+
+06 |
+
+Executive Summary
+
+What RAG evaluation is, why it matters,
+and the key evaluation layers.
+
+Evaluate the RAG Pipeline
+
+Where RAG systems fail and
+what to measure at each stage.
+
+Retrieval Evals
+
+Precision, recall, ranking,
+and context quality.
+
+Generation Evals
+
+Groundedness, relevance,
+correctness, and completeness.
+
+Building a RAG Eval System
+
+Eval datasets, judges, regression
+tests, and continuous evaluation.
+
+Final Takeaways
+
+Core principles and a practical
+RAG evaluation checklist.
+
+--- PAGE 3 ---
+“px. THE GEN ACADEMY
+“*# Al HANDBOOK SERIES PAGE 0%
+
+EXECUTIVE SUMMARY
+
+RAG evaluation measures whether a THE RAG EVAL MODEL
+
+system retrieves the right evidence
+and uses that evidence to generate
+a useful answer. m4 a4 7 —_
+
+Roads apewenerepe hes get QUERY RETRIEVE | CONTEXT GENERATE § ANSWER
+tell you whether the pipeline is reliable.
+
+Evaluation helps separate retrieval —-- | | —
+
+failures from generation failures, so RETRIEVAL EVALS GENERATION EVALS END-TO-END EVALS
+
+Did we find the Did we use the Did we answer
+right evidence? evidence correctly? the user well?
+
+you know what to improve.
+
+WHAT ARE RAG EVALS?
+
+RAG evals are systematic tests used to measure the quality of a Retrieval-Augmented
+Generation pipeline. Instead of relying on whether responses simply “look good,”
+
+they provide measurable signals for retrieval quality, groundedness, relevance,
+correctness, and overall system performance.
+
+WHY IT MATTERS
+
+G Q Y ~
+
+FIND THE FAILURE IMPROVE RETRIEVAL REDUCE COMPARE CHANGES PREVENT REGRESSIONS
+
+Identify whether Measure whether Uo ene nee Evaluate changes Catch cases where
+
+the problem begins relevant evidence Check whether to chunking, a system change
+in retrieval or is found and generated claims retrieval, reranking, improves some
+generation. ranked well. are supported by prompts, and queries but makes
+retrieved context. models. others worse.
+
+THE BIG IDEA
+
+Do not evaluate only the final answer.
+Evaluate what the system retrievec
+and how the model usec it.
+
+--- PAGE 4 ---
+“rw THE GEN ACADEMY
+“*IF Al HANDBOOK SERIES
+
+PAGE 04
+
+EVALUATE THE RAG PIPELINE
+
+THE RAG PIPELINE
+
+©)-@)-@)-O-©-@
+
+A RAG system is a pipeline, not a
+single model call.
+
+Each stage can fail differently.
+Evaluating the stages separately
+helps you identify where quality
+breaks down and what to improve.
+
+QUERY RETRIEVE
+
+RANK / FILTER
+
+CONTEXT GENERATE ANSWER
+
+-
+
+1 RETRIEVAL QUALITY
+
+Did we find the right evidence?
+
+Measure whether relevant information was
+retrieved, whether enough evidence was
+found, and whether useful results appeared
+near the top.
+
+Signals:
+Precision@K - Recall@K -
+MRR - nDCG
+
+“
+/
+
+rs
+
+02 GENERATION QUALITY
+
+Did the model use the
+evidence correctly?
+
+Measure whether the response stays
+supported by the retrieved context
+and directly addresses the user's
+request.
+
+Signals:
+Groundedness - Relevance -
+Correctness - Completeness
+
+,
+
+J
+
+F
+
+03, END-TO-END QUALITY
+
+Did the system solve the
+user's task well?
+
+Evaluate the complete experience,
+including answer quality and
+operational performance.
+
+Signals:
+
+Task Success - Latency -
+Cost - User Feedback
+
+FAILURE
+Missing Evidence
+Poor Ranking
+Noisy Context
+Unsupported Claim
+
+Incomplete Answer
+
+IMPORTANT DISTINCTION
+RELEVANT # CORRECT # GROUNDED # COMPLETE
+
+Q
+
+Relevant
+
+Y
+
+Correct
+
+ls it factually
+right?
+
+Does it address
+the question?
+
+Is it supported by
+the provided
+
+Grounded
+
+WHAT HAPPENED
+
+Relevant information was never retrieved
+
+Relevant evidence was retrieved too low
+
+Irrelevant chunks distracted the model
+
+Answer contains claims not supported by context
+
+Evidence exists, but important information is omitted
+
+SAME BAD ANSWER. DIFFERENT ROOT CAUSES.
+
+WHERE TO LOOK
+Retrieval
+Ranking / Reranking
+Retrieval / Context
+Generation
+
+Generation
+
+BaP
+
+Complete
+
+Y
+
+Does it cover the
+required
+
+context? information?
+
+KEY TAKEAWAY
+
+~
+™
+=
+-
+
+-
+
+Do not start by tuning
+the model. First identify
+which part of the RAG
+pipeline is actually failing.
+
+--- PAGE 5 ---
+Bas THE GEN ACADEMY
+“IY Al HANDBOOK SERIES
+
+RETRIEVAL EVALS
+
+Before evaluating the generated answer, ask:
+
+Did the retriever find the
+evidence the model needed?
+
+Retrieval evals measure whether relevant information
+was found, how much was found, and where it
+appeared in the ranked results.
+
+THE 4 CORE RETRIEVAL METRICS
+
+ae Se -
+02 03 An
+
+G Y/
+RECALL@K MRR of nDCG
+
+PRECISION@K
+
+How much of what we
+retrieved is relevant?
+
+Relevant results in top K + K
+
+How much of the relevant
+information did we retrieve?
+
+Relevant results in top K +
+Total relevant results
+
+How quickly does the first
+relevant result appear?
+
+MRR = Mean of
+1 + Rank of first
+
+Are the most relevant
+results ranked near
+the top?
+
+nDCG rewards good
+
+relevant result ranking and supports
+graded relevance, where
+some results can be
+
+more useful than others.
+
+* Ranki — 1,00
+
+* Rank2 — 0.50
+
+* Rank4 - 0.25
+Best when finding one strong
+result early matters.
+
+High precision means less
+irrelevant context reaches
+the model.
+
+High recall reduces the chance
+of missing important evidence.
+
+Pk,
+
+of ON.
+
+RETRIEVAL QUALITY BEYOND CLASSICAL METRICS
+
+Q CONTEXT PRECISION
+
+Are relevant chunks ranked
+
+ahead of irrelevant ones?
+
+WHICH METRIC SHOULD | USE?
+
+Avoiding irrelevant context Precision@K
+
+CONTEXT RECALL
+Does the retrieved context contain
+the information needed to answer?
+
+Finding all important evidence Recall@K
+
+Getting the first relevant
+result early
+
+MRR
+CONTEXT RELEVANCE
+
+Is the retrieved context useful
+for the query?
+
+Overall ranked relevance nDCG
+
+WHEN RETRIEVAL SCORES ARE LOW
+
+\a T iy
+
+ji—™ ll
+
+1
+N
+DATA CHUNKING EMBEDDINGS QUERY TOP-K FILTERS RERANKER
+
+Do not immediately change the LLM. First
+
+KEY TAKEAWAY
+If the right evidence never reaches the model,
+generation cannot reliably fix the problem.
+
+--- PAGE 6 ---
+-oty- THE GEN ACADEMY
+“SAI HANDBOOK SERIES
+
+PAGE 06
+
+GENERATION EVALS
+
+Once the right evidence reaches the model, evaluate
+how well the model uses it to answer the user.
+
+Good retrieval does not guarantee |
+a good answer.
+
+THE 4 CORE GENERATION CHECKS
+
+i * : er le * (
+GROUNDEDNESS / ANSWER
+FAITHFULNESS RELEVANCE CORRECTNESS COMPLETENESS
+Is the answer supported by Does the response Is the answer Did the answer cover
+the retrieved context? actually angwer factually correct? everything important?
+the question? :
+Check whether factual claims in A response should directly Compare the generated A response may be correct
+the response can be supported address the user's intent response against a trusted and grounded while still
+by the provided evidence. without unnecessary or reference answer or ground leaving out information
+unrelated information. truth when one is available. required to fully answer
+Wate tor the question.
+* Unsupported claims Relevant does not | Grounded does not
+* Contradictions automatically mean correct. automatically mean correct.
+* Added facts |
+\ aN, ) ‘< te Xs
+ONE ANSWER, FOUR DIFFERENT QUESTIONS WHY THESE METRICS MUST STAY SEPARATE
+Fy
+INCORRECT CORRECT
+Gg Groundedness Is it supported by GROUNDED Faithfully reflects context, Supported by context
+the context? but the source itself may and factually right.
+be wrong or outdated.
+Does it address siti
+Relevance th Band
+e'gaesteny ( , UNGROUNDED + ( ) UNGROUNDED +
+CQ NOT INCORRECT CORRECT
+Correctness Is it factually right? The answer may be
+U ted and ;
+GROUNDED nsupported and wrong ach calbiche batts
+A, Did it hat ; claim is not supported
+“=| Completeness ; ee ee Clear failure by the retrieved
+— required? ;
+evidence.
+INCORRECT CORRECT
+
+REFERENCE-BASED
+ers)
+
+HOW TO EVALUATE
+
+LLM-AS-A-JUDGE
+
+HUMAN REVIEW
+
+= Compare against Score qualities such as cO> Validate ambiguous,
+=Q trusted expected C3 groundedness, relevance, ccy high-risk, or judge-
+answers. and completeness using disagreement cases.
+a defined rubric.
+KEY TAKEAWAY
+
+A strong RAG answer should be grounded in evidence,
+relevant to the question, correct, and sufficiently complete.
+
+--- PAGE 7 ---
+N 7
+
+THE GEN ACADEMY
+
+Al HANDBOOK SERIES
+
+¢ SS
+
+07
+
+BUILDING A
+
+RAG EVAL SYSTEM
+
+Good evals are not one-time tests.
+Build a repeatable evaluation loop that
+shows what improved, what regressed,
+and where failures originate.
+
+PAGE
+BUILD
+ge DATASET ae
+nin RUN
+IMPROVE RAG
+~ CAPTURE
+ANALYZE
+
+CE
+
+are ae
+
+THE RAG EVAL LOOP
+
+B> &>
+
+BUILD RUN
+DATASET RAG
+
+SCORE ANALYZE IMPROVE RE-RUN
+
+CAPTURE
+TRACE
+
+or BUILD A REPRESENTATIVE
+
+DATASET
+
+Each example can include:
+
+Create test cases that
+reflect real user behavior.
+
+Query + Relevant Context +
+Reference Answer + Metadata
+
+Include easy, difficult, ambiquous,
+multi-document, and no-answer cases.
+
+Fs
+
+| (92) CAPTURE THE FULL TRACE
+
+EQ
+
+Capture:
+
+03 SCORE AT MULTIPLE LAYERS
+RETRIEVAL
+
+* Precision@k
+@ * Recall@K
+* MRR
+
+nDcG
+
+Do not store only
+the final response.
+
+GENERATION
+
+* Groundedness
+* Relevance
+
+* Correctness
+* Completeness
+
+Query — Retrieved Chunks —
+Rankings ~ Context ~ Answer
+
+|
+| SYSTEM
+* Task Success
+Also track latency, token usage, * Latency
++ Cost
+
+« User Feedback
+of -
+
+and cost when they matter
+operationally.
+
+THREE WAYS TO EVALUATE
+
+DETERMINISTIC
+
+Use objective metrics or rules
+when ground truth is available.
+
+of
+
+Best for: retrieval metrics,
+exact checks, structured
+outputs.
+
+HUMAN REVIEW
+
+Use people to validate
+ambiguous, high-risk,
+
+or judge-disagreement cases.
+
+2. LLM-AS-A-JUDGE
+( J) D Use a model with a clear rubric to
+= assess qualities that are harder
+to measure programmatically.
+
+EX
+
+Best for: groundedness,
+relevance, completeness,
+qualitative criteria.
+
+Best for: calibration and
+critical decisions.
+
+( C RUN REGRESSION EVALS
+
+Every major change can affect quality:
+
+CHUNKING EMBEDDINGS TOP-K
+
+Run the same eval set before and after a change.
+
+Then ask:
+What improved? |
+
+KEY TAKEAWAY
+
+tii al|e
+
+RERANKER
+
+What regressed? |
+
+BUILDER CHECKLIST
+
+Is the eval dataset representative?
+Are retrieval and generation scored separately?
+Can every failure be traced to a pipeline stage?
+
+PROMPT MODEL
+
+Are LLM judges calibrated againnt human review?
+
+Are important regressions blocking release?
+
+©©OCCOO
+
+whye Are latency and cost tracked alongside quality?
+
+Do not use evals only to score your RAG system.
+Use them to decide what to improve next.
+
+--- PAGE 8 ---
+THE GEN ACADEMY
+
+“S* Al HANDBOOK SERIES
+
+FINAL TAKEAWAYS
+
+RAG evals turn trial-and-error into a measurable engineering process.
+The goal is not to chase one perfect score. It is to understand
+where the system fails, why it fails, and what to improve next.
+
+7 KEY TAKEAWAYS
+
+EVALUATE THE PIPELINE
+
+Do not judge RAG only by the final answer.
+Measure retrieval, generation, and end-to-end quality.
+
+START WITH RETRIEVAL |
+
+lf the right evidence is missing, generation cannot reliably recover it. |
+
+PAGE 08
+
+MEASURE RANKING & COVERAGE |
+
+Use metrics such as Precision@K, Recall@K,
+MRR, and nDCG based on what retrieval behavior matters.
+
+CHECK GROUNDEDNESS
+
+Verify that generated claims are supported
+by the retrieved evidence.
+
+KEEP METRICS SEPARATE |
+
+Groundedness, relevance, correctness, |
+and completeness answer different questions.
+
+TEST REAL FAILURES
+
+Build representative eval sets with normal, difficult, |
+ambiquous, multi-document, and no-answer cases.
+
+EVALUATE CONTINUOUSLY |
+
+Re-run evals whenever you change retrieval, chunking,
+reranking, prompts, models, or data. |
+
+THE CORE PRINCIPLES
+
+QOQPQORL¢
+
+p ay elalnlalele
+
+= 5
+2e— )
+3— ¢
+RETRIEVE RANK GROUND VERIFY DIAGNOSE IMPROVE
+Find the right Put useful Support claims Check correctness Trace failures to Change, measure,
+evidence. evidence first. with context. and completeness. the right stage. and re-run.
+r BEFORE YOU SHIP
+~) Is the eval dataset representative? Vv) Are impertant claims grounded in
+: F retrieved evidence?
+Y Are retrieval and generation S) Arairegiaanions checked
+evaluated separately? wv
+: before release?
+Y) ari youirace ia lesita Y) Are quality, latency, and cost
+a pipeline stage? monitored together?
+Ne 4
+
+| THE BIG PICTURE
+You do not need one perfect RAG score.
+| You need enough evaluation signals to know wat ‘ailec and what to improve.
+
+Retrieve. Measure. Diagnose. Improve. Repeat.

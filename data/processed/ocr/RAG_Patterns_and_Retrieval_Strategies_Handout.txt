@@ -1,0 +1,1346 @@
+--- PAGE 1 ---
+RE THE GEN ACADEMY
+
+Al HANDBOOK SERIES
+
+PAGE 01
+
+RAG PATTERNS
+
+& RETRIEVAL STRATEGIES
+
+From Simple Retrieval to Agentic RAG
+
+Learn how modern RAG systems transform queries, choose retrieval strategies,
+rank evidence, and adapt retrieval to the problem.
+
+Modern RAG goes beyond embedding a question and searching a vector database.
+Production systems can rewrite queries, use techniques such as HyDE and multi-query
+retrieval, combine keyword and vector search, rank results, route queries across
+knowledge sources, and use agents to retrieve iteratively.
+
+Different retrieval problems need different patterns. The goal is to choose and
+combine them effectively.
+
+Iterate
+when
+needed
+
+<== See eS eS eS eS eS eS eS ee a,
+
+USER QUERY
+Ask anything.
+
+2-1-5 7a TRANSFORM
+| Rewrite » HyDE » Multi-Query » Decompose
+Me
+RETRIEVE
+Q Keyword e Vector e Hybrid « Metadata Filters )
+( o° ¥ )
+ae al = REFINE
+Y Fuse  Rerank ° Select Context
+\.
+i v *\
+
+Grounded Answer
+
+ey GENERATE
+cY)
+
+READING TIME DIFFICULTY
+
+25 “INTERMEDIATE
+
+Basic familiarity with RAG, embeddings,
+
+MINUTES and vector search is helpful.
+i “
+4 6 Better RAG is not about retrieving more context.
+It is about retrieving the right evidence for the question. y y
+— THE GEN ACADEMY —
+\. A
+
+THE GEN ACADEMY Al HANDBOOK SERIES
+
+RAG PATTERNS & RETRIEVAL STRATEGIES
+
+--- PAGE 2 ---
+REX THE GEN ACADEMY
+
+PAGE 02
+
+TABLE OF CONTENTS
+
+A roadmap to understanding how modern RAG
+
+systems transform queries, retrieve evidence,
+rank results, and choose the right retrieval
+
+pattern for the problem.
+
+r
+ABOUT THIS HANDBOOK
+
+context they retrieve.
+
+iteratively with an agent.
+
+RAG systems are only as useful as the
+
+A basic RAG pipeline may retrieve documents
+once and generate an answer. More
+advanced systems can transform queries,
+combine retrieval methods, rerank results,
+route across knowledge sources, or retrieve
+
+This handbook introduces the major RAG
+patterns and retrieval strategies, explains
+where each technique fits in the retrieval
+pipeline, and provides a practical framework
+for choosing and combining them.
+
+READING TIME
+25 MINUTES
+
+DIFFICULTY
+
+is recommended.
+
+Some familiarity with RAG, embeddings,
+vector search, and LLM applications
+
+PREREQUISITES
+« Basic understanding of RAG
+
+* Familiarity with embeddings
+
+« Basic understanding of vector search
+
++ Familiarity with LLM applications
+
+OFFICIAL RESOURCES
+
+LangChain Retrieval Guide
+
+Microsoft Advanced RAG Guide
+
+G4
+4
+
+01 EXECUTIVE SUMMARY
+
+Understand why retrieval quality matters
+and how modern RAG extends beyond
+a single vector search.
+
+02 THE RAG PATTERN MAP
+
+Explore 2-Step RAG, advanced retrieval,
+routing, iterative retrieval, and
+Agentic RAG.
+
+03 QUERY TRANSFORMATION PATTERNS
+
+Learn query rewriting, multi-query retrieval,
+decomposition, HyDE, and when each
+technique helps.
+
+04 RETRIEVAL & RANKING PATTERNS
+
+Compare lexical, vector, and hybrid
+retrieval, then improve results with
+filtering, fusion, and reranking.
+
+03
+
+04
+
+05
+
+06
+
+05  AGENTIC RAG & CHOOSING A STRATEGY () /
+
+Understand when retrieval should follow
+a fixed pipeline and when an agent should
+dynamically decide what, where, and
+whether to retrieve.
+
+06 FINAL TAKEAWAYS
+
+Review the retrieval playbook, decision
+framework, and builder checklist for
+designing better RAG systems.
+
+08
+
+--- PAGE 3 ---
+HER THE GEN ACADEMY
+
+EXECUTIVE SUMMARY
+
+RAG IS A RETRIEVAL PROBLEM FIRST
+
+PAGE 03
+
+THE MODERN RAG PIPELINE
+
+Q,
+a
+
+1. UNDERSTAND THE QUERY
+
+Determine what information the user actually needs.
+
+Rewrite » Decompose « Multi-Query « HyDE
+
+7
+2. RETRIEVE CANDIDATES
+
+Search for potentially relevant evidence.
+Hybrid «© Metadata Filters
+
+= = 7
+. REFINE THE RESULTS
+
+Improve the quality of the candidate set
+before generation.
+
+Retrieval-Augmented Generation connects an LLM to external
+knowledge so the model can answer using information
+retrieved at query time.
+
+The basic pattern is simple: Lexical » Vector «
+
+QUERY — RETRIEVE —» CONTEXT — > GENERATE
+
+But real-world retrieval is rarely that simple.
+
+Fuse « Filter »* Rerank + Select Context
+
+A user query may be vague, use different terminology from the
+
+source documents, contain multiple questions, require exact
+keyword matches, or need information from several knowledge
+sources.
+
+That is why production RAG systems often add techniques
+before, during, and after retrieval.
+
+v
+
+. GENERATE
+
+Give the LLM the selected evidence and
+generate a grounded response.
+
+Context + Query — Answer
+
+THE FOUR LAYERS OF RETRIEVAL
+
+ia
+
+1. QUERY
+TRANSFORMATION
+
+Improve the representation of
+the user's information need
+before searching.
+
+Q
+
+2. RETRIEVAL
+
+Choose how candidate
+information is found.
+
+Examples:
+Rewriting * HyDE
+Multi-Query « Decomposition
+
+Examples:
+Keyword « Vector
+Hybrid * Metadata Filtering
+
+WHY ONE PATTERN ISN’T ENOUGH
+
+Semantic retrieval or
+query transformation
+
+The wording doesn’t match
+the documents
+
+Exact identifiers or
+terminology matter
+
+— Lexical retrieval
+
+You need both exact and =>
+semantic matching
+
+Hybrid retrieval
+
+Too many weak results are returned —> Reranking
+
+The question contains multiple =>
+information needs
+
+Query decomposition
+
+The right source or
+retrieval path is unknown
+
+Routing or agentic retrieval
+
+se
+
+4. CONTROL
+
+Decide how the overall
+retrieval process runs.
+
+f
+
+3. POST-RETRIEVAL
+
+Decide which retrieved
+evidence deserves to
+reach the model.
+
+Examples: Exarnples:
+Fusion * Filtering
+
+Reranking * Context Selection
+
+2-Step * Routing
+Iterative « Agentic RAG
+
+THE BIG IDEA
+
+A strong RAG system does not simply:
+
+It improves each decision between more sophistication.
+
+QUESTION EVIDENCE ANSWER
+
+The architecture should become more sophisticated only
+when the retrieval problem requires it.
+
+7
+ENGINEERING INSIGHT
+Before adding another RAG technique, identify the failure you are trying to fix.
+
+Poor query? —» ‘Transform it
+Poor recall? —> Improve retrieval
+Poor ranking? —» Rerank
+
+Wrong source? outs
+
+‘i
+
+Unknown path? —» Consider agentic retrieval
+
+H
+
+KEY TAKEAWAY
+
+RAG quality depends on the entire retrieval pipeline, not just the vector database.
+
+The goal is to consistently deliver the right evidence to the model at the right time.
+
+39
+
+--- PAGE 4 ---
+HER THE GEN ACADEMY PAGE 04
+—“ _ios MORE PREDEFINED MORE DYNAMIC
+— —=-
+
+FROM FIXED RETRIEVAL TO AGENTIC RAG
+
+Not every RAG system
+retrieves information in the
+same way. The key difference
+is who controls the retrieval
+process and how much it can
+adapt at runtime.
+
+2-Step » Advanced >» Routed »» Iterative » Agentic
+
+Fixed retrieval path Dynamic retrieval decisions
+
+2-STEP RAG
+
+QUERY —> RETRIEVE —> GENERATE
+
+Q
+
+The application always follows the same retrieval path.
+
+HOW IT WORKS
+User asks Retrieve Add documents _» Generate
+a question relevant to:context answer
+documents
+BEST FOR
+Predictable knowledge Q&A where one retrieval step is usually enough.
+
+_ TRAIT: Simple « Fast « Predictable —
+
+L x
+
+oe ADVANCED RAG
+
+QUERY — TRANSFORM —> RETRIEVE — RERANK —> GENERATE
+
+The overall pipeline remains structured, but additional techniques
+improve retrieval quality.
+
+CAN INCLUDE:
+
+© Query Rewriting © Hybrid Retrieval
+© HyDE © Metadata Filtering
+© Multi-Query ® Reranking
+
+BEST FOR Applications where basic retrieval works, but relevance or recall needs improvement.
+
+TRAIT: Structured » Optimized » Controllable
+
+kt J
+i '~ “y i 7
+ROUTED RAG e ITERATIVE / AGENTIC RAG
+— ) CORRECTIVE RAG ——
+QUERY —> ROUTER —> RETRIEVE —> EVALUATE > ( GOAL —> REASON —> CHOOSE ACTION —> )
+CHOOSE SOURCE —> RETRIEVE —> GENERATE | REFINE —> RETRIEVE AGAIN | RETRIEVE —> OBSERVE —> DECIDE AGAIN
+
+The system first determines where the
+answer is most likely to be found.
+
+POSSIBLE DESTINATIONS: WHEN NEEDED:
+
+.
+
+® Product Docs
+e SQL Database
+© Support Knowledge Base
+
+© Web Search
+
+® Internal API Search again
+
+BEST FOR Systems with multiple
+specialized knowledge sources.
+
+TRAIT: Selective » Source-Aware » Efficient
+
+The system does not automatically
+accept the first retrieved results.
+
+Rewrite the query
+
+Change the retrieval strategy
+Retrieve additional evidence
+
+BEST FOR Questions where one retrieval
+pass may not provide sufficient evidence.
+
+TRAIT: Evaluative « Iterative » Self-Correcting
+
+An agent controls parts of the retrieval
+process dynamically.
+
+DEPENDING ON THE TASK, IT MAY:
+
+® Do! need retrieval?
+
+® What should | search for?
+
+® Which source or tool should | use?
+© Is the evidence sufficient?
+
+® Should | search again?
+
+tasks where the retrieval path cannot be
+
+| BEST FOR Open-ended research and complex
+fully predetermined.
+
+TRAIT: Dynamic « Adaptive 3 Goal-Driven |
+
+KEY TAKEAWAY
+
+RAG patterns define how retrieval is controlled. Retrieval techniques improve what happens inside that process.
+Start with the simplest pattern that solves the retrieval problem. Add complexity only when the evidence shows you need it.
+
+a. - 3
+PATTERNS vs "RETRIEVAL TECHNIQUES
+TECHNIQUES 2-Step » Routed « Iterative » Agentic HyDE + Multi-Query » Hybrid » Reranking
+They can be combined. 4
+=
+
+--- PAGE 5 ---
+HER THE GEN ACADEMY
+
+PAGE 05
+
+QUERY TRANSFORMATION PATTERNS
+
+IMPROVE THE QUERY BEFORE YOU SEARCH |
+Retrieval can fail even when the right
+information exists in the knowledge base. O
+GY
+USER QUERY
+
+>
+
+The user's wording may differ from the
+documents, the query may contain multiple
+information needs, or a short query may
+net provide enough semantic context for
+effective retrieval.
+
+Instead of immediately searching the
+original query, a RAG system can first
+transform it into a better retrieval query
+or set of queries.
+
+@
+
+“Why does my agent
+
+keep forgetting
+things?”
+
+QUERY REWRITING
+Say it better for retrieval
+
+Original Rewritten
+“Al agent memory
+persistence and
+context retention
+failures”
+
++
+
+RETRIEVE
+
+KEY IDEA
+
+Change the
+wording, not
+the intent.
+
+@ BEST FOR
+* Conversational questions
+
+* Ambiguous wording
+
+* Missing domain terminology
+
+* Follow-up questions that depend
+on previous context
+
+QUERY DECOMPOSITION
+Break a complex question into smaller questions
+
+Example: “Campare Pinecone and pgvector for production
+RAG and explain when | should choose each.”
+
+[ I
+
+SUBQUERY 1 SUBQUERY 2
+What retrieval What retrieval
+capabilities does capabilities does
+Pinecone provide? Pevector provide?
+4 +
+
+RETRIEVE - COMBINE EVIDENCE
+@G BEST FOR
+
+Comparison questions io)
+* Multi-hop questions
+* Research tasks
+* Questions requiring evidence
+
+from different sources
+
+KEY IDEA
+
+Complex question +
+smaller searchable
+problems.
+
+WHICH TRANSFORMATION SHOULD | USE?
+Query is vague or conversational Rewrite
+
+Documents may use different terminology Multi-Query
+
+Question contains several subproblems Decompose
+
+Query lacks semantic richness for
+dense retrieval
+
+HyDE
+
+ENGINEERING INSIGHT
+
+TRANSFORMATION HAS A COST
+
+Every additional LLM transformation can add:
+Latency « Token Cost « Complexity « Failure Modes
+
+Sn
+
+cc
+
+KEY TAKEAWAY
+When retrieval fails, the problem may not be the database. The query itself may need to change.
+Rewrite for clarity. Generate multiple queries for coverage. Decompose for complexity. Use HyDE
+
++A
+TRANSFORM
+
+Rewrite + Multi-Query
+Decompose + HyDE
+
+RETRIEVE BETTER
+
+MULTI-QUERY RETRIEVAL
+Search from multiple angles
+
+USER QUESTION
+QUERY A
+
+Agent memory
+architecture
+
+QUERY B QUERY C
+
+Porsistent memory a state
+
+in Al agents
+memory
+
+t J J
+RETRIEVE EACH
+4
+MERGE / FUSE RESULTS
+
+BEST FOR
+
+Questions where relevant documents may
+describe the same concept using different
+terminology.
+
+KEY IDEA
+
+One information
+need —* multiple
+retrieval queries.
+
+HyDE
+
+HYPOTHETICAL DOCUMENT EMBEDDINGS
+
+HyDE takes a different approach.
+Instead of embedding the user's
+
+4 short query directly, an LLM first
+LLM GENERATES generates a hypothetical document
+
+HYPOTHETICAL DOCUMENT or answer that might respond to
+rk the question.
+
+USER QUERY
+
+EMBED HYPOTHETICAL BEST FOR
+DOCUMENT Semantic retrieval where the user's
+
+query is short, abstract, or phrased
++ differently from the documents.
+
+WATCH OUT
+
+L The hypothetical document can
+introduce errors or assumptions.
+if it represents the information
+need poorly, retrieval can also
+return the wrong direction.
+
++) KEY IDEA
+‘@ Generate to retrieve, not to answer.
+
+RETRIEVE REAL DOCUMENTS
+
+THEY CAN BE COMBINED
+
+om > (te 2 (G)-
+Rewrite
+Subqueries
+
+These techniques are not mutually exclusive. The right pipeline depends
+on the retrieval failure you are trying to solve.
+
+=) > OF
+
+Fuse
+Results
+
+Q 9»
+Complex Retrieve
+Question
+
+Decompose Rerank
+
+Do not transform every query automatically.
+Start with the original query and introduce transformation
+when evaluation shows that retrieval quality meeds it.
+
+CANDIDATE CONTEXT
+
+99
+
+when a richer semantic representation can help retrieval.
+
+--- PAGE 6 ---
+HER THE GEN ACADEMY
+
+PAGE 06
+
+RETRIEVAL & RANKING PATTERNS
+
+FIND THE RIGHT EVIDENCE, THEN RANK IT
+
+Once the query is ready, the systern must decide how to search.
+
+Different retrieval methods capture different signals.
+Keyword search is strong when exact terms matter.
+Vector search understands meaning.
+
+Hybrid search combines both.
+
+After retrieval, filtering, fusion, and reranking help
+
+decide which evidence should actually reach the LLM.
+
+-
+
+LEXICAL RETRIEVAL
+MATCH THE WORDS
+
+Scores documents based on exact textual matches
+between the query and indexed content (e.g. BM25)
+
+Example: Query “TERM_CONNECTION_RESET™
+Lexical retrieval strongly matches that exact string.
+
+STRONG WHEN
+
+Q Exact terminology matters
+
+\[pl Product names or IDs matter
+Error codes are irmportant
+Rare keywords carry meaning
+
+Domain-specific phrases must match
+
+Mental model: QUERY WORDS — DOCUMENT WORDS
+
+Key idea: Exact language is a signal.
+
+(«4 METADATA FILTERING
+NARROW THE SEARCH SPACE
+
+Semantic relevance is not always enough.
+Filters restrict retrieval using attributes.
+
+®8@s8 a
+
+Product Doc Type Access Level
+
+Example: Query “What is our refund policy?”
+Filter: region = “India”
+Now retrieval searches within the relevant subset.
+
+Key idea: Similarity answers “what looks relevant?"
+Filters answer “what is allowed or applicable?”
+Access-control enforcement should be handled as
+an authorization requirement, not assumed
+
+from semantic relevance alone.
+
+RETRIEVAL vs RERANKING
+
+Q RETRIEVAL Mam
+Goak Find promising
+candidates efficiontly.
+
+Optimized for:
+Coverage / Recall
+
+Mental model: Retriave broadly enough.
+Keep only useful context.
+
+ENGINEERING INSIGHT
+
+RERANKING
+fs Goal: Put the strongest
+candidates near the top.
+Optimized for:
+Ordering / Precision
+
+Rank carefully.
+
+QUERY RETRIEVE
+CANDIDATES
+Lexical - Vector - Hybrid
+
+FILTER FUSE
+Metadata /
+Filters Results
+
+THE RETRIEVAL PIPELINE
+
+@-Q+*V+e+%*-B
+
+RERANK SELECT
+Stronger CONTEXT
+Relevance Send to
+LLM
+
+Combine
+
+VECTOR RETRIEVAL
+
+MATCH THE MEANING
+Converts query and documents to embeddings and
+retrieves items close in vector space,
+
+Example: Query “Why does my agent forget
+previous conversations?”
+Relevant doc: “Persistent memory and
+conversation-state management.”
+
+STRONG WHEN
+
+j) Users paraphrase concepts
+Natural-language questions vary
+
++f Semantic similarity matters
+
+OE Exact wording is unpredictable
+
+Mental model: QUERY MEANING — DOCUMENT MEANING
+
+Key idea: Similar meaning can matter more
+than identical words.
+
+‘5 FUSION
+
+COMBINE MULTIPLE RESULT LISTS
+
+Multiple retrieval strategies or transformed queries
+return separate ranked lists. Fusion combines them.
+
+> & & ec
+
+Original Rewritten Vector Keyword
+Query Query Results Results
+Results Results
+
+FUSION (e.g. RRF)
+
++
+COMBINED CANDIDATES
+
+Key idea: Multiple searches — one
+ranked candidate pool.
+
+HYBRID RETRIEVAL
+USE BOTH SIGNALS
+
+Keyword and vector retrieval solve different problems.
+Hybrid retrieval combines their results.
+
+QUERY
+. ¥
+LEXICAL SEARCH VECTOR SEARCH
+
+Exact-match Semantic
+results results
+
+ft
+L FUSE / COMBINE we
+
++
+
+HYBRID RESULT SET
+
+STRONG WHEN
+Your data contains both exact terminology
+and semantic concepts.
+
+Key idea: Keyword finds what was said.
+Vector helps find what was meant. Hybrid uses both.
+
+© RERANKING
+RETRIEVE FIRST, JUDGE MORE CAREFULLY
+
+Initial retrieval is optimized to find candidates
+quickly. Reranking reorders them using a stronger
+relevance model.
+100s OF DOCUMENTS Why not rerank
++ FAST RETRIEVAL everything?
+Top 20-50 candidates Reranking is
++ expensive, so it is
+
+sdecurnent i]
+ucige quory date set,
+candi
+
+TOP CONTEXT Counts depend on
+Beat fow candedates application and
+
+1 should be tuned
+with evaluation,
+LLM
+
+CHOOSING THE STRATEGY
+
+Both matter?
+
+Pee?
+
+Exact terminology matters?
+
+Search must respect known attributes?
+
+Meaning matters despite different wording?
+
+Metadata Filtering
+
+Several retrievers or query sources? Fusion
+
+Top results still contain weak evidence?
+
+Do not transform every query automatically.
+
+MORE CONTEXT * BETTER CONTEXT
+
+Sending every retrieved chunk to the LLM can introduce
+irrelevant information, increase token usage, and make
+frounding harder.
+
+KEY TAKEAWAY
+
+When retrieval fails, the problem may not be the database. The query itself may need to change.
+Rewrite for clarity. Generate multiple queries for coverage. Decompose for complexity.
+Use HyDE when comleatty. Use HyDE réoral.
+
+Start with the original query and introduce transformation
+when evaluation shows that retrieval quality needs it.
+
+99
+
+--- PAGE 7 ---
+HER THE GEN ACADEMY
+
+PAGE O7
+
+AGENTIC RAG &
+CHOOSING A STRATEGY
+
+WHEN SHOULD RETRIEVAL BECOME AGENTIC?
+
+Traditional RAG follows a predefined retrieval path.
+Agentic RAG gives an agent control over retrieval
+decisions during execution.
+
+Q -
+
+REASON
+
+is needed?
+
+Instead of always searching once, the system can decide
+whether retrieval is needed, what to search for, which
+
+source or tool to use, and whether the evidence is sufficient.
+
+The goal is not maximum autonomy.
+
+The goal is enough autonomy to solve
+retrieval problems that cannot be reliably
+predetermined.
+
+The
+
+What information
+
+THE AGENTIC RAG LOOP
+> @
+iB © + @-
+
+DECIDE
+
+Do | need What should | search
+
+retrieval? and which source or
+| tool should | use?
+
+RETRIEVE
+
+Search the
+selected knowledge
+Source.
+
+EVALUATE
+EVIDENCE
+Is the evidence
+sufficient and
+relevant?
+
+The loop continues until there is enough evidence
+or a stopping condition is reached.
+
+WHAT CAN THE AGENT DECIDE?
+
+WHAT TO SEARCH
+Generate or refine
+retrieval queries
+based on the current
+information need,
+
+WHERE TO SEARCH
+Choose between
+available sources.
+
+P
+
+‘Vector Store SQL KB API Web
+
+FIXED RAG (STRUCTURED)
+
+Retrieval path: Predefined
+H+Q > a
+
+Searches: Usually fixed by workflow
+Source selection: Preconfigured
+Gene hteration: Explicitly designed
+Predictability: Higher
+Operational complexity: Lower
+
+Query Retrieve
+
+ae
+
+Y WHEN AGENTIC RAG HELPS
+OPEN-ENDED RESEARCH - The required searches cornet be hilly eco befeechand.
+MULTIPLE KNOWLEDGE SOURCES - the qeie maz deere neon ic pecpriate,
+MULTI-STEP INFORMATION NEEDS = sew otter iscrertne anrisectened eet
+INCOMPLETE INITIAL EVIDENCE - the sytem needs arc refine x search.
+DYNAMIC ENVIRONMENTS = salstie information or tools may change during cancion.
+
+Is one retrieval
+
+CHOOSE THE SIMPLEST pass usually
+STRATEGY THAT WORKS ome
+—— d }
+
+vila
+YES:
+
+retrieval?
+
+Rewrite = HyDE = Hybrid
+Reranking
+
+BOUND THE AUTONOMY
+
+Agentic retrieval should not mean unlimited rotrieval.
+Define guardrails to keep the system safe and efficient.
+
+Q @ © @ )
+
+Tool Allowed Timeouts. Cost / Token Stopping
+Permissions Sources Budgets Conditions
+
+©
+
+Max
+Iterations
+
+?
+
+Fallback
+Behaviour
+
+KEY TAKEAWAY
+
+Retrieval finds candidates. Fusion combines signals. Reranking improves their order.
+Context selection decides what the model finally sees.
+
+HOW TO SEARCH
+Select or orchestrate
+retrieval strategy
+
+or tool.
+
+@°°2> O° © |:
+
+ls the problem mainly
+
+WHETHER TO
+SEARCH AGAIN
+
+Evaluate retrieved
+another retrieval step
+
+is useful.
+
+WHEN TO STOP
+Generate an answer
+when sufficient
+evidence is available,
+or stop based on
+limits or failure.
+
+Q
+
+AGENTIC RAG (ADAPTIVE)
+
+* Retrieval path: Dynamic
+
+Searches: Chosen during execution
+Source selection: Can be dynamic
+Iteration: Based on evidence
+Predictability: Lower
+
+Operational complexity: Higher
+
+Decide
+& Act
+
+Reason
+
+Important: A fixed workflow can still contain multiple retrieval steps, routing, retries, and evaluation.
+What makes retrieval agentic is that the model/agent participates in deciding the retrieval path at runtime,
+‘ rather than every path being predetermined by application logic.
+
+® WHEN YOU PROBABLY DON'T NEED IT
+
+SIMPLE KNOWLEDGE Q&A - One retrieval step consistently provides enough.
+PREDICTABLE PROCESSES = The retrieval sequence is already known.
+STRICT LATENCY REQUIREMENTS = Adeiticeal reasoning andi Mops may be no expeenive,
+
+HIGHLY CONTROLLED WORKFLOWS = Deterministic execution and
+easy debugging matter more than flesability.
+
+Do you know which
+source should handle
+each query?
+
++
+
+YES
+
+Lt]
+——+
+
+ROUTED RAG
+
+ENGINEERING INSIGHT
+
+AUTONOMY HAS A PRICE
+
+Agentic RAG can improve adaptability, but additional
+reasoning and retrieval steps can increase latency, cost,
+variability, and evaluation difficulty.
+
+Start with structured retrieval pipeline. Add agentic
+decision-making when evaluations show that a fixed
+retrieval path cannot reliably solve the problem.
+
+>
+
+if the retrieval path is already known, keep it structured. If the path depends on what the system discovers,
+
+agentic retrieval can provide the flexibility you need.
+
+--- PAGE 8 ---
+Ba THE GEN ACADEMY
+
+FINAL TAKEAWAYS
+
+THE RAG RETRIEVAL PLAYBOOK
+
+Reliable RAG is not about adding every retrieval technique available.
+
+It is about understanding why retrieval is failing, choosing the right pattern
+for that failure, and measuring whether the change actually improves
+
+the evidence reaching the model.
+
+PAGE O08
+
+Start simple. Add sophistication
+only when the retrieval problem requires it.
+
+° 6 IDEAS TO REMEMBER
+
+Gn @©Q @y | ee
+START WITH CHOOSE THE RIGHT RETRIEVE, MATCH THE PATTERN
+
+THE QUERY RETRIEVAL SIGNAL THEN REFINE TO THE PROBLEM
+Retrieval quality Different searches
+
+AUTONOMY IS
+A DESIGN CHOICE
+
+Agentic RAG adds
+
+MORE CONTEXT
+IS NOT ALWAYS
+
+initial retrieval finds BETTER
+
+candidates. Then use 2-Step RAG
+
+these steps to send
+
+the best evidence to
+the LLM. Routed RAG
+
+begins with solve different
+understanding the problems.
+user's information
+need, ase al
+Exact terminology
+
+Advanced Techniques
+
+Iterative RAG
+Rewrite
+
+Too much context
+is not maximum
+content.
+
+It is maximum
+useless evidence.
+
+flexibility, but also
+adds latency, cost,
+variability, and
+evaluation
+complexity.
+
+Multi-Query
+
+Vector Filter — Fuse
+Semantic similarity Rerank
+
+Agentic RAG
+
+@ Focus on quality,
+
+Use it only when
+structured retrieval
+
+Decompose Hybrid
+nyGe : Both signals
+
+Select Context
+
+not quantity. is not enough.
+
+Fa
+
+THE COMPLETE RETRIEVAL PLAYBOOK
+
+»D- o-oo -@
+
+QUESTION TRANSFORM RETRIEVE FILTER
+Rewrite Lexical Metadata
+Multi-Query Vector Access
+Decompose Hybrid Constraints
+HyDE
+
+@-©-6G@
+
+RERANK SELECT CONTEXT GENERATE
+Keep only useful Grounded
+
+a BUILDER CHECKLIST
+
+What retrieval failure are we solving?
+
+Does exact terminology matter?
+
+Does semantic similarity matter?
+
+Should lexical and vector retrieval be combined?
+Does the query need transformation?
+
+Are metadata filters required?
+
+Are multiple result lists being fused?
+
+Would reranking improve the top results?
+
+Are we sending only useful context to the LLM?
+
+FUSE
+
+Combine Improve
+result lists relevance P evidence answer
+ordering
+
+Does the system actually need iterative
+or agentic retrieval?
+
+0 OOO0O0O000000
+
+Are retrieval quality, latency,
+
+and cost being evaluated?
+iterate when evidence is insufficient
+
+€) AGENTIC / ITERATIVE CONTROL WHEN NEEDED
+
+THE DECISION PRINCIPLE
+
+“Which RAG pattern “Where is retrieval
+is best?” failing?" Transform
+
+- @ - @ - &) - @ - G
+
+Poor Recall Poor Ranking Wrong Source Insufficient Unknown Retrieval
+
+Improve Rerank Route Evidence Path
+Agentic RAG
+
+Retrieval lherate
+
+»* DON'T ASK:
+
+Poor Query
+
+GOOD RAG
+is not:
+
+It is a system that manages the full path fram:
+
+@-@6@- 6 v
+
+QUESTION RETRIEVAL EVIDENCE ANSWER
+
+Every stage can
+affect whether the
+final response is
+grounded in the
+right information.
+
+Vector DB + LLM
+
+The best RAG system is not the one with the most retrieval techniques.
+It is the one that consistently finds the evidence the question actually needs. 84
+— THE GEN ACADEMY —

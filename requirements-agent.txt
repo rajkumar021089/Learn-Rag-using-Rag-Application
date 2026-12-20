@@ -1,0 +1,2 @@
+# Optional orchestration engine. Without it, use the built-in state machine.
+langgraph==1.2.14

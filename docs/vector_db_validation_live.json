@@ -1,0 +1,182 @@
+{
+  "status": "answered",
+  "trace_id": "70150116-3456-49d8-99fc-489e7d633226",
+  "self_checks": [
+    {
+      "attempt": 0,
+      "supported": true,
+      "chunk_ids": [
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_f926b558b775831534d7",
+        "chunk_c515bf4d97e8a409e290"
+      ],
+      "reason": "evidence_coverage_passed",
+      "eligibility_thresholds": {
+        "chunk_07f50c1c8f42d65e7ab7": 0.2,
+        "chunk_f926b558b775831534d7": 0.2,
+        "chunk_c515bf4d97e8a409e290": 0.35,
+        "chunk_1e0df74111162c280884": 0.35,
+        "chunk_d5977a1445fda24131b0": 0.35
+      }
+    }
+  ],
+  "generation_validation": [
+    {
+      "attempt": 0,
+      "status": "success",
+      "validation": {
+        "status": "success",
+        "validation_category": "citation",
+        "failing_fields": [],
+        "validation_code": "validation_passed",
+        "answer_structure": {
+          "root_type": "object",
+          "field_presence": {
+            "aishwarya_concept": true,
+            "arvind_builder": true,
+            "example": true,
+            "next_concept": true,
+            "quiz_question": true,
+            "citations": true,
+            "confidence": true
+          },
+          "unexpected_field_count": 0,
+          "text_fields": {
+            "aishwarya_concept": {
+              "type": "string",
+              "characters": 369,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 1,
+              "unknown_reference_count": 0
+            },
+            "arvind_builder": {
+              "type": "string",
+              "characters": 555,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 2,
+              "unknown_reference_count": 0
+            },
+            "example": {
+              "type": "string",
+              "characters": 214,
+              "numeric_array_count": 1,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 1,
+              "unknown_reference_count": 0
+            },
+            "next_concept": {
+              "type": "string",
+              "characters": 81,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 0,
+              "unknown_reference_count": 0
+            },
+            "quiz_question": {
+              "type": "string",
+              "characters": 118,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 0,
+              "unknown_reference_count": 0
+            }
+          },
+          "citations": {
+            "type": "array",
+            "count": 2,
+            "entry_types": [
+              "object",
+              "object"
+            ],
+            "inspected_count": 2,
+            "selected_id_count": 2
+          },
+          "confidence_type": "string"
+        },
+        "citation_resolution": "selected_chunk_id"
+      }
+    }
+  ],
+  "reflections": [
+    {
+      "attempt": 0,
+      "supported": true,
+      "reason": "grounding_passed",
+      "unsupported_fields": [],
+      "validation": {
+        "status": "success",
+        "validation_category": "groundedness",
+        "failing_fields": [],
+        "validation_code": "grounding_passed",
+        "answer_structure": {
+          "root_type": "object",
+          "field_presence": {
+            "aishwarya_concept": true,
+            "arvind_builder": true,
+            "example": true,
+            "next_concept": true,
+            "quiz_question": true,
+            "citations": true,
+            "confidence": true
+          },
+          "unexpected_field_count": 0,
+          "text_fields": {
+            "aishwarya_concept": {
+              "type": "string",
+              "characters": 369,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 1,
+              "unknown_reference_count": 0
+            },
+            "arvind_builder": {
+              "type": "string",
+              "characters": 555,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 2,
+              "unknown_reference_count": 0
+            },
+            "example": {
+              "type": "string",
+              "characters": 214,
+              "numeric_array_count": 1,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 1,
+              "unknown_reference_count": 0
+            },
+            "next_concept": {
+              "type": "string",
+              "characters": 81,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 0,
+              "unknown_reference_count": 0
+            },
+            "quiz_question": {
+              "type": "string",
+              "characters": 118,
+              "numeric_array_count": 0,
+              "citation_syntax_valid": true,
+              "selected_reference_count": 0,
+              "unknown_reference_count": 0
+            }
+          },
+          "citations": {
+            "type": "array",
+            "count": 2,
+            "entry_types": [
+              "object",
+              "object"
+            ],
+            "inspected_count": 2,
+            "selected_id_count": 2
+          },
+          "confidence_type": "string"
+        }
+      }
+    }
+  ]
+}

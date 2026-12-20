@@ -1,0 +1,225 @@
+{
+  "question": "what is vector DB?",
+  "self_checks": [
+    {
+      "attempt": 0,
+      "supported": true,
+      "chunk_ids": [
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_f926b558b775831534d7",
+        "chunk_7e413fa674a623083b5a",
+        "chunk_2e3fd93cc021b2c11a69",
+        "chunk_8d0a127aaf8dd79d6af9"
+      ],
+      "reason": "evidence_coverage_passed",
+      "eligibility_thresholds": {
+        "chunk_07f50c1c8f42d65e7ab7": 0.2,
+        "chunk_f926b558b775831534d7": 0.2,
+        "chunk_7e413fa674a623083b5a": 0.2,
+        "chunk_2e3fd93cc021b2c11a69": 0.35,
+        "chunk_8d0a127aaf8dd79d6af9": 0.35
+      }
+    },
+    {
+      "attempt": 1,
+      "supported": true,
+      "chunk_ids": [
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_f926b558b775831534d7"
+      ],
+      "reason": "evidence_coverage_passed",
+      "eligibility_thresholds": {
+        "chunk_07f50c1c8f42d65e7ab7": 0.2,
+        "chunk_f926b558b775831534d7": 0.2,
+        "chunk_aa6a1d3d1481ca0150c3": 0.35,
+        "chunk_e2f4a2f1a28b4339dd8c": 0.35,
+        "chunk_707d6ed15d32c5e8a478": 0.35
+      }
+    },
+    {
+      "attempt": 2,
+      "supported": true,
+      "chunk_ids": [
+        "chunk_07f50c1c8f42d65e7ab7",
+        "chunk_f926b558b775831534d7"
+      ],
+      "reason": "evidence_coverage_passed",
+      "eligibility_thresholds": {
+        "chunk_07f50c1c8f42d65e7ab7": 0.2,
+        "chunk_1e0df74111162c280884": 0.35,
+        "chunk_e52ba0d900d4b939f065": 0.35,
+        "chunk_73fc1deb4e931cd6a6d4": 0.35,
+        "chunk_f926b558b775831534d7": 0.2
+      }
+    }
+  ],
+  "reflections": [
+    {
+      "attempt": 0,
+      "supported": false,
+      "reason": "generation_failed:ValueError"
+    },
+    {
+      "attempt": 1,
+      "supported": false,
+      "reason": "generation_failed:ValueError"
+    },
+    {
+      "attempt": 2,
+      "supported": false,
+      "reason": "generation_failed:ValueError"
+    }
+  ],
+  "top5_by_attempt": [
+    {
+      "attempt": 0,
+      "top5": [
+        {
+          "chunk_id": "chunk_07f50c1c8f42d65e7ab7",
+          "vector_score": 0.864054859,
+          "bm25_score": 22.110676833670414,
+          "rrf_score": 0.01639344262295082,
+          "source_weight": 1.2,
+          "hybrid_score": 0.019672131147540985,
+          "rerank_score": 1.0
+        },
+        {
+          "chunk_id": "chunk_f926b558b775831534d7",
+          "vector_score": 0.841376305,
+          "bm25_score": 20.08976714160523,
+          "rrf_score": null,
+          "source_weight": null,
+          "hybrid_score": 0.01885245901639344,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_7e413fa674a623083b5a",
+          "vector_score": null,
+          "bm25_score": 10.27095374326583,
+          "rrf_score": 0.013157894736842105,
+          "source_weight": 1.2,
+          "hybrid_score": 0.01791044776119403,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_2e3fd93cc021b2c11a69",
+          "vector_score": null,
+          "bm25_score": 11.882805650256538,
+          "rrf_score": 0.014285714285714285,
+          "source_weight": 1.2,
+          "hybrid_score": 0.01714285714285714,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_8d0a127aaf8dd79d6af9",
+          "vector_score": null,
+          "bm25_score": 12.771097373132442,
+          "rrf_score": 0.014705882352941176,
+          "source_weight": 1.0,
+          "hybrid_score": 0.014705882352941176,
+          "rerank_score": 0.8
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "top5": [
+        {
+          "chunk_id": "chunk_07f50c1c8f42d65e7ab7",
+          "vector_score": 0.805554867,
+          "bm25_score": 7.569541924682644,
+          "rrf_score": 0.016129032258064516,
+          "source_weight": 1.2,
+          "hybrid_score": 0.01935483870967742,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_f926b558b775831534d7",
+          "vector_score": 0.78456533,
+          "bm25_score": 10.18311275158127,
+          "rrf_score": null,
+          "source_weight": null,
+          "hybrid_score": 0.01885245901639344,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_aa6a1d3d1481ca0150c3",
+          "vector_score": null,
+          "bm25_score": 4.16689116268862,
+          "rrf_score": 0.01282051282051282,
+          "source_weight": 1.2,
+          "hybrid_score": 0.015384615384615384,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_e2f4a2f1a28b4339dd8c",
+          "vector_score": 0.733631611,
+          "bm25_score": null,
+          "rrf_score": 0.013157894736842105,
+          "source_weight": 1.0,
+          "hybrid_score": 0.013157894736842105,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_707d6ed15d32c5e8a478",
+          "vector_score": 0.731823,
+          "bm25_score": null,
+          "rrf_score": 0.0125,
+          "source_weight": 1.0,
+          "hybrid_score": 0.0125,
+          "rerank_score": 0.8
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "top5": [
+        {
+          "chunk_id": "chunk_07f50c1c8f42d65e7ab7",
+          "vector_score": 0.82493484,
+          "bm25_score": 10.912212691964859,
+          "rrf_score": 0.015625,
+          "source_weight": 1.2,
+          "hybrid_score": 0.01935483870967742,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_1e0df74111162c280884",
+          "vector_score": 0.804920435,
+          "bm25_score": 6.642512404429408,
+          "rrf_score": 0.01282051282051282,
+          "source_weight": 1.2,
+          "hybrid_score": 0.01791044776119403,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_e52ba0d900d4b939f065",
+          "vector_score": null,
+          "bm25_score": null,
+          "rrf_score": null,
+          "source_weight": null,
+          "hybrid_score": 0.017142857142857144,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_73fc1deb4e931cd6a6d4",
+          "vector_score": null,
+          "bm25_score": 8.355875559722879,
+          "rrf_score": 0.013888888888888888,
+          "source_weight": 1.2,
+          "hybrid_score": 0.016666666666666666,
+          "rerank_score": 0.8
+        },
+        {
+          "chunk_id": "chunk_f926b558b775831534d7",
+          "vector_score": 0.820428133,
+          "bm25_score": 15.871067125886388,
+          "rrf_score": null,
+          "source_weight": null,
+          "hybrid_score": 0.01885245901639344,
+          "rerank_score": 0.5
+        }
+      ]
+    }
+  ]
+}

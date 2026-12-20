@@ -1,0 +1,2 @@
+# Streamlit presentation layer; uses the existing backend and local data.
+streamlit==1.68.0

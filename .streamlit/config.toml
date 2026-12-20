@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+baseFontSize = 17
+baseFontWeight = 500
+primaryColor = "#087e71"
+backgroundColor = "#fafbf8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#163d36"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
